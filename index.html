@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>amenitiz — career compass — customer care</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue:#507FE6; --blue-dark:#2D58B8; --blue-darker:#1A3A8A; --blue-light:#7BA3EF;
+  --blue-pale:#D6E4FB; --blue-bg:#EEF4FF;
+  --gold:#C9A96E; --gold-dark:#8B6F3F; --gold-light:#E8D5B0; --gold-bg:#FFF8ED;
+  --white:#FFFFFF; --gray-50:#F7F9FE; --gray-100:#EBF0FA; --gray-200:#CFDAF5;
+  --gray-400:#8FA6D4; --gray-600:#4A6199; --gray-900:#0D1F4A;
+  --font:'DM Sans',sans-serif; --radius:16px; --radius-sm:10px;
+}
+body { font-family:var(--font); background:var(--gray-50); color:var(--gray-900); min-height:100vh; line-height:1.6; }
+
+/* GATE */
+#gate { position:fixed; inset:0; z-index:1000; background:var(--blue-darker); display:flex; align-items:center; justify-content:center; padding:24px; }
+#gate.hidden { display:none; }
+.gate-bg { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.gate-blob { position:absolute; border-radius:50%; background:rgba(255,255,255,0.04); }
+.gb1 { width:400px; height:320px; top:-80px; left:-60px; border-radius:60% 40% 70% 30%; }
+.gb2 { width:280px; height:220px; bottom:-40px; right:-40px; border-radius:40% 60% 30% 70%; }
+.gb3 { width:160px; height:160px; top:40%; left:60%; border-radius:50%; background:rgba(201,169,110,0.06); }
+.gate-deco-tl { position:absolute; top:32px; left:32px; opacity:0.25; }
+.gate-deco-br { position:absolute; bottom:32px; right:32px; opacity:0.2; }
+.gate-card { position:relative; z-index:1; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:40px 36px 36px; width:100%; max-width:400px; backdrop-filter:blur(12px); animation:gateIn .4s cubic-bezier(.22,1,.36,1) both; }
+@keyframes gateIn { from { opacity:0; transform:translateY(16px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+.gate-logo { font-size:18px; font-weight:300; color:var(--white); letter-spacing:-.01em; margin-bottom:4px; }
+.gate-title { font-size:22px; font-weight:500; color:var(--white); margin-bottom:6px; line-height:1.2; }
+.gate-sub { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:28px; line-height:1.5; }
+.gate-field { margin-bottom:14px; }
+.gate-label { display:block; font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.07em; color:rgba(255,255,255,0.5); margin-bottom:6px; }
+.gate-input { width:100%; padding:11px 14px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; font-family:var(--font); font-size:14px; color:var(--white); outline:none; transition:border-color .15s,background .15s; }
+.gate-input::placeholder { color:rgba(255,255,255,0.3); }
+.gate-input:focus { border-color:rgba(255,255,255,0.4); background:rgba(255,255,255,0.12); }
+.gate-input.error { border-color:#F08080; }
+.gate-error { font-size:12px; color:#F08080; margin-top:8px; min-height:18px; display:flex; align-items:center; gap:5px; }
+.gate-error::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:#F08080; flex-shrink:0; }
+.gate-error:empty { display:none; } .gate-error:empty::before { display:none; }
+.gate-btn { width:100%; margin-top:20px; padding:13px; background:var(--blue); border:none; border-radius:10px; font-family:var(--font); font-size:14px; font-weight:500; color:var(--white); cursor:pointer; transition:background .15s,transform .1s; letter-spacing:.01em; }
+.gate-btn:hover { background:var(--blue-dark); } .gate-btn:active { transform:scale(.99); }
+.gate-hint { margin-top:16px; text-align:center; font-size:11.5px; color:rgba(255,255,255,0.3); line-height:1.5; }
+
+/* APP */
+#app { display:none; } #app.visible { display:block; }
+header { background:var(--blue); padding:0; position:relative; overflow:hidden; min-height:72px; display:flex; align-items:center; }
+.header-bg { position:absolute; inset:0; pointer-events:none; }
+.blob { position:absolute; border-radius:50%; background:rgba(255,255,255,0.08); }
+.blob-1 { width:180px; height:140px; top:-40px; left:60px; border-radius:60% 40% 70% 30%; }
+.blob-2 { width:120px; height:100px; top:10px; right:200px; border-radius:40% 60% 30% 70%; }
+.blob-3 { width:80px; height:80px; bottom:-20px; right:80px; border-radius:50%; }
+.deco-svg { position:absolute; right:24px; top:50%; transform:translateY(-50%); opacity:0.5; }
+.header-inner { position:relative; z-index:1; padding:16px 40px; display:flex; align-items:center; justify-content:space-between; width:100%; }
+.logo { font-size:20px; font-weight:300; color:var(--white); letter-spacing:-.01em; }
+.header-right { display:flex; align-items:center; gap:16px; }
+.header-tag { font-size:12px; font-weight:400; color:rgba(255,255,255,0.7); letter-spacing:.02em; }
+.logout-btn { font-size:11.5px; font-weight:400; color:rgba(255,255,255,0.5); background:none; border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:4px 12px; cursor:pointer; font-family:var(--font); transition:all .15s; letter-spacing:.01em; }
+.logout-btn:hover { color:var(--white); border-color:rgba(255,255,255,0.5); }
+
+.container { max-width:1100px; margin:0 auto; padding:28px 24px 60px; }
+
+/* PATH SELECTOR */
+.selector-intro { text-align:center; margin-bottom:18px; }
+.selector-title { font-size:22px; font-weight:500; color:var(--gray-900); margin-bottom:8px; letter-spacing:-.015em; }
+.selector-sub { font-size:12.5px; color:var(--gray-600); max-width:680px; margin:0 auto; line-height:1.55; }
+.paths-container { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,0.42fr); gap:16px; align-items:start; margin-bottom:22px; }
+.path-section { min-width:0; border-radius:14px; padding:14px 14px 16px; border:1.5px solid; }
+.path-section-ic { background:linear-gradient(180deg,var(--blue-bg) 0%,var(--white) 80%); border-color:var(--blue-pale); }
+.path-section-mg { background:linear-gradient(180deg,var(--gold-bg) 0%,var(--white) 80%); border-color:var(--gold-light); }
+.path-head { margin-bottom:12px; padding-bottom:10px; border-bottom:1px dashed; display:flex; align-items:baseline; gap:10px; }
+.path-section-ic .path-head { border-bottom-color:var(--blue-pale); }
+.path-section-mg .path-head { border-bottom-color:var(--gold-light); }
+.path-head-icon { font-size:16px; line-height:1; flex-shrink:0; }
+.path-head-text { flex:1; min-width:0; }
+.path-head-title { font-size:13px; font-weight:600; letter-spacing:.02em; line-height:1.2; }
+.path-section-ic .path-head-title { color:var(--blue-darker); }
+.path-section-mg .path-head-title { color:var(--gold-dark); }
+.path-head-sub { font-size:11.5px; font-weight:400; color:var(--gray-600); margin-top:3px; line-height:1.4; }
+.ic-grid-wrap { overflow-x:auto; padding-bottom:4px; }
+.ic-grid { display:grid; grid-template-columns:48px repeat(4,minmax(118px,1fr)); gap:6px; min-width:580px; }
+.track-header { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-400); text-align:center; padding:4px 4px 8px; }
+.mg-ladder { display:grid; grid-template-columns:48px 1fr; gap:6px; }
+.org-cell-row { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+
+.level-label { font-size:11px; font-weight:600; color:var(--gray-400); text-align:center; align-self:center; letter-spacing:.04em; user-select:none; cursor:pointer; padding:8px 4px; border-radius:8px; transition:all .15s; background:var(--white); border:1.5px solid var(--gray-200); position:relative; }
+.level-label:hover { background:var(--blue-bg); border-color:var(--blue-light); color:var(--blue); }
+.level-label.mg-label:hover { background:var(--gold-bg); border-color:var(--gold); color:var(--gold-dark); }
+.level-label.active-level { background:var(--blue); color:var(--white); border-color:var(--blue); box-shadow:0 2px 6px rgba(80,127,230,0.3); }
+.level-label.mg-label.active-level { background:var(--gold); color:var(--white); border-color:var(--gold); box-shadow:0 2px 6px rgba(201,169,110,0.35); }
+
+.org-cell { background:var(--white); border:1.5px solid var(--gray-200); border-radius:10px; padding:9px 10px; font-size:12px; font-family:var(--font); font-weight:400; color:var(--gray-600); cursor:pointer; transition:all .15s; text-align:center; line-height:1.3; display:flex; align-items:center; justify-content:center; min-height:42px; }
+.org-cell:hover { border-color:var(--blue-light); color:var(--blue); background:var(--blue-bg); }
+.org-cell.active { border-color:var(--blue); background:var(--blue); color:var(--white); font-weight:500; box-shadow:0 2px 8px rgba(80,127,230,0.25); }
+.org-cell-mg { border-color:var(--gold-light); }
+.org-cell-mg:hover { border-color:var(--gold); color:var(--gold-dark); background:var(--gold-bg); }
+.org-cell-mg.active { border-color:var(--gold); background:var(--gold); color:var(--white); box-shadow:0 2px 8px rgba(201,169,110,0.3); }
+.org-empty { border:1px dashed rgba(207,218,245,0.5); border-radius:10px; background:transparent; min-height:42px; }
+
+/* SECTION HEADERS (between major blocks) */
+.sec-divider { display:flex; align-items:center; gap:10px; margin:0 0 10px; flex-wrap:wrap; }
+.sec-pill { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; padding:3px 10px; border-radius:12px; }
+.sec-pill-blue { color:var(--blue-darker); background:var(--blue-bg); border:1px solid var(--blue-pale); }
+.sec-pill-gold { color:var(--gold-dark); background:var(--gold-bg); border:1px solid var(--gold-light); }
+.sec-hint { font-size:11.5px; color:var(--gray-600); font-style:italic; flex:1; min-width:200px; }
+
+/* COLLAPSIBLE PANEL */
+.panel { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius); margin-bottom:18px; overflow:hidden; transition:border-color .2s; }
+.panel.is-mg { border-color:var(--gold-light); }
+.panel-header { display:flex; align-items:center; gap:12px; padding:13px 16px; cursor:pointer; background:var(--blue-bg); transition:background .15s; user-select:none; }
+.panel.is-mg .panel-header { background:var(--gold-bg); }
+.panel-header:hover { background:var(--blue-pale); }
+.panel.is-mg .panel-header:hover { background:var(--gold-light); }
+.panel-icon { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--blue-dark); background:var(--white); padding:3px 9px; border-radius:12px; border:1px solid var(--blue-pale); flex-shrink:0; }
+.panel.is-mg .panel-icon { color:var(--gold-dark); border-color:var(--gold); }
+.panel-title { flex:1; font-size:13.5px; font-weight:500; color:var(--blue-darker); }
+.panel.is-mg .panel-title { color:var(--gold-dark); }
+.panel-title-strong { font-weight:600; }
+.panel-hint { font-size:11px; color:var(--gray-600); font-style:italic; margin-right:4px; }
+.panel-chevron { width:22px; height:22px; display:flex; align-items:center; justify-content:center; transition:transform .25s cubic-bezier(.4,0,.2,1); color:var(--blue-dark); flex-shrink:0; }
+.panel.is-mg .panel-chevron { color:var(--gold-dark); }
+.panel.is-open .panel-chevron { transform:rotate(180deg); }
+.panel-body { max-height:0; overflow:hidden; transition:max-height .35s cubic-bezier(.4,0,.2,1); }
+.panel.is-open .panel-body { max-height:3000px; }
+.panel-inner { padding:16px 18px 18px; }
+
+/* TABS (inside Competencies panel) */
+.cmp-tabs { display:flex; gap:4px; border-bottom:1.5px solid var(--gray-100); margin-bottom:16px; flex-wrap:wrap; }
+.cmp-tab { font-family:var(--font); font-size:12.5px; font-weight:500; color:var(--gray-600); background:transparent; border:none; padding:10px 16px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1.5px; transition:color .15s,border-color .15s; letter-spacing:.01em; display:flex; align-items:center; gap:6px; }
+.cmp-tab:hover { color:var(--blue-dark); }
+.panel.is-mg .cmp-tab:hover { color:var(--gold-dark); }
+.cmp-tab.active { color:var(--blue-dark); border-bottom-color:var(--blue); font-weight:600; background:var(--blue-bg); }
+.panel.is-mg .cmp-tab.active { color:var(--gold-dark); border-bottom-color:var(--gold); background:var(--gold-bg); }
+.cmp-tab-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.dot-core { background:#2E7D5C; } .dot-persona { background:#6B3FA0; }
+.cmp-content { display:none; }
+.cmp-content.active { display:block; animation:fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+
+/* LEVEL DEFINITION CONTENT */
+.ld-mantra { font-style:italic; font-size:13.5px; color:var(--gray-600); padding:11px 14px; background:var(--blue-bg); border-left:3px solid var(--blue); border-radius:4px; margin-bottom:14px; line-height:1.55; }
+.panel.is-mg .ld-mantra { background:var(--gold-bg); border-left-color:var(--gold); }
+.ld-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.ld-grid.cols-2 { grid-template-columns:repeat(2,1fr); }
+.ld-dim { background:var(--gray-50); border-radius:var(--radius-sm); padding:11px 13px; border:1px solid var(--gray-100); }
+.ld-dim-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; color:var(--blue); margin-bottom:5px; }
+.panel.is-mg .ld-dim-label { color:var(--gold-dark); }
+.ld-dim-text { font-size:12px; color:var(--gray-600); line-height:1.55; }
+
+/* COMPETENCIES CARDS */
+.cmp-grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+.cmp-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.cmp-card { background:var(--gray-50); border-radius:var(--radius-sm); padding:12px 14px; border:1px solid var(--gray-100); border-left:3px solid #2E7D5C; }
+.cmp-card.persona { border-left-color:#6B3FA0; }
+.cmp-card-label { font-size:11.5px; font-weight:600; color:#2E7D5C; margin-bottom:7px; line-height:1.3; }
+.cmp-card.persona .cmp-card-label { color:#6B3FA0; }
+.cmp-bullets { margin:0; padding-left:16px; list-style:disc; }
+.cmp-bullets li { font-size:11.5px; color:var(--gray-600); line-height:1.55; margin-bottom:4px; }
+.cmp-bullets li:last-child { margin-bottom:0; }
+
+/* JOURNEY */
+.journey-card { background:var(--blue); border-radius:var(--radius); padding:20px 24px 18px; margin-bottom:16px; position:relative; overflow:hidden; }
+.journey-card .blob { background:rgba(255,255,255,0.06); }
+.journey-card .jb1 { width:160px; height:120px; top:-30px; right:40px; border-radius:50% 40% 60% 50%; }
+.journey-card .jb2 { width:80px; height:80px; bottom:-20px; left:20px; border-radius:40% 60% 50% 60%; }
+.journey-deco { position:absolute; right:20px; bottom:10px; opacity:0.3; }
+.journey-label { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,0.6); margin-bottom:14px; position:relative; z-index:1; }
+.journey { display:flex; align-items:center; gap:0; overflow-x:auto; padding-bottom:2px; position:relative; z-index:1; }
+.jstep { display:flex; flex-direction:column; align-items:center; flex-shrink:0; cursor:pointer; transition:transform .15s; }
+.jstep:hover { transform:translateY(-2px); } .jstep:hover .jcircle { box-shadow:0 4px 12px rgba(0,0,0,0.18); }
+.jcircle { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:500; flex-shrink:0; transition:box-shadow .15s; }
+.j-past { background:rgba(255,255,255,0.15); color:rgba(255,255,255,0.5); border:1.5px solid rgba(255,255,255,0.2); }
+.j-current { background:var(--white); color:var(--blue); border:2px solid var(--white); font-weight:600; }
+.j-next { background:rgba(255,255,255,0.25); color:var(--white); border:2px solid rgba(255,255,255,0.5); }
+.j-future { background:transparent; color:rgba(255,255,255,0.35); border:1.5px dashed rgba(255,255,255,0.2); }
+.jcircle.j-mg { background:var(--gold-light); color:var(--gold-dark); border-color:var(--gold-light); }
+.jcircle.j-mg.j-current { background:var(--white); color:var(--gold-dark); border:2px solid var(--white); }
+.jcircle.j-mg.j-next { background:rgba(255,255,255,0.4); color:var(--gold-dark); border:2px solid rgba(255,255,255,0.6); }
+.jcircle.j-mg.j-future { background:transparent; color:rgba(255,255,255,0.5); border:1.5px dashed rgba(255,255,255,0.35); }
+.jlabel { font-size:10px; color:rgba(255,255,255,0.5); text-align:center; margin-top:6px; max-width:80px; line-height:1.3; }
+.jlabel.current { color:var(--white); font-weight:500; } .jlabel.next { color:rgba(255,255,255,0.75); }
+.jlabel.j-mg-label { color:rgba(255,255,255,0.55); } .jlabel.j-mg-label.current { color:var(--white); }
+.jarrow { width:24px; height:2px; background:rgba(255,255,255,0.2); flex-shrink:0; position:relative; margin-bottom:20px; }
+.jarrow::after { content:''; position:absolute; right:-5px; top:-4px; border-left:8px solid rgba(255,255,255,0.2); border-top:5px solid transparent; border-bottom:5px solid transparent; }
+.jarrow.active { background:rgba(255,255,255,0.5); } .jarrow.active::after { border-left-color:rgba(255,255,255,0.5); }
+.jarrow.j-optional { background:transparent; border-top:1.5px dashed rgba(255,255,255,0.45); height:0; margin-top:calc(-1.5px / 2); }
+.jarrow.j-optional::after { border-left-color:rgba(255,255,255,0.45); }
+.joptional-label { position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,0.55); white-space:nowrap; background:var(--blue); padding:2px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); }
+.jarrow-wrap { position:relative; display:flex; align-items:center; justify-content:center; }
+.laterals { margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.15); display:flex; flex-wrap:wrap; align-items:center; gap:8px; position:relative; z-index:1; }
+.laterals-label { font-size:10.5px; font-weight:500; text-transform:uppercase; letter-spacing:.06em; color:rgba(255,255,255,0.55); margin-right:4px; }
+.lateral-pill { font-size:11.5px; font-weight:400; color:var(--white); background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); padding:4px 10px; border-radius:14px; cursor:pointer; transition:background .15s,border-color .15s; font-family:var(--font); }
+.lateral-pill:hover { background:rgba(255,255,255,0.25); border-color:rgba(255,255,255,0.5); }
+.laterals-empty { font-size:11.5px; color:rgba(255,255,255,0.4); font-style:italic; }
+.laterals-note-label { font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:rgba(255,255,255,0.85); background:rgba(255,255,255,0.08); padding:3px 8px; border-radius:6px; margin-right:4px; }
+.laterals-note { font-size:11.5px; color:rgba(255,255,255,0.7); font-style:italic; margin-right:4px; line-height:1.5; }
+
+/* ROLE SUMMARY */
+.role-summary { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius-sm); padding:14px 16px; margin-bottom:18px; font-size:13.5px; color:var(--gray-600); line-height:1.6; border-left:3px solid var(--blue); }
+.role-summary strong { color:var(--blue-dark); font-weight:500; display:block; margin-bottom:3px; }
+.role-summary.is-mg { border-left-color:var(--gold); }
+.role-summary.is-mg strong { color:var(--gold-dark); }
+
+/* ROLE COMPETENCIES */
+.legend { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
+.leg { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--gray-600); }
+.ldot { width:9px; height:9px; border-radius:3px; flex-shrink:0; }
+.comparison { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.col-header { padding:10px 14px; border-radius:var(--radius-sm) var(--radius-sm) 0 0; font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.05em; }
+.col-now { background:var(--blue); color:var(--white); }
+.col-next { background:var(--blue-pale); color:var(--blue-dark); }
+.col-body { border:1px solid var(--gray-100); border-top:none; border-radius:0 0 var(--radius-sm) var(--radius-sm); background:var(--white); }
+.comp-row { padding:11px 14px; border-bottom:1px solid var(--gray-100); }
+.comp-row:last-child { border-bottom:none; }
+.comp-name { font-size:12.5px; font-weight:500; color:var(--gray-900); margin-bottom:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.comp-desc { font-size:12px; color:var(--gray-600); line-height:1.55; }
+.comp-na { font-size:12px; color:var(--gray-400); font-style:italic; }
+.badge { font-size:10px; padding:2px 7px; border-radius:10px; font-weight:400; white-space:nowrap; }
+.b-u { background:var(--blue-bg); color:var(--blue-dark); }
+.b-r { background:#EDF4FF; color:var(--blue-darker); border:1px solid var(--blue-pale); }
+.b-s { background:var(--gold-bg); color:var(--gold-dark); }
+.b-new { background:var(--gold-light); color:var(--gold-dark); font-weight:500; }
+
+/* ── HERO ── */
+.hero { position:relative; padding:8px 0 22px; margin-bottom:8px; }
+.hero-deco { position:absolute; top:-8px; right:-12px; width:120px; height:120px; pointer-events:none; opacity:0.5; }
+.hero-title { font-size:30px; font-weight:500; color:var(--gray-900); letter-spacing:-.025em; margin-bottom:6px; line-height:1.15; }
+.hero-subtitle { font-size:14px; color:var(--gray-600); max-width:780px; line-height:1.55; font-weight:400; }
+.hero-rule { height:1px; background:linear-gradient(90deg,var(--gray-200) 0%,transparent 100%); margin:22px 0 18px; }
+
+/* ── SECTION HEADER WITH ICON ── */
+.sec-h { display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+.sec-h-icon { width:24px; height:24px; display:flex; align-items:center; justify-content:center; color:var(--blue); flex-shrink:0; }
+.sec-h-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.09em; color:var(--gray-600); }
+.sec-h-rule { flex:1; height:1px; background:var(--gray-100); margin-left:6px; }
+
+/* ── NAVIGATE STEPS ── */
+.nav-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+.nav-step { background:var(--blue-bg); border:1px solid var(--blue-pale); border-radius:var(--radius-sm); padding:14px 14px 13px; position:relative; }
+.nav-step-num { position:absolute; top:14px; left:14px; width:22px; height:22px; border-radius:50%; background:var(--blue); color:var(--white); font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+.nav-step-body { padding-left:32px; font-size:12.5px; color:var(--gray-600); line-height:1.55; }
+.nav-step-body strong { color:var(--gray-900); font-weight:600; }
+
+/* ── ORG STRUCTURE INTRO ── */
+.org-intro { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
+.org-intro-card { padding:16px 18px 17px; border-radius:var(--radius-sm); border:1px solid; border-left-width:3px; }
+.org-intro-card.is-ic { background:linear-gradient(180deg,var(--blue-bg) 0%,var(--white) 100%); border-color:var(--blue-pale); border-left-color:var(--blue); }
+.org-intro-card.is-mg { background:linear-gradient(180deg,var(--gold-bg) 0%,var(--white) 100%); border-color:var(--gold-light); border-left-color:var(--gold); }
+.org-intro-title { font-size:14px; font-weight:600; margin-bottom:6px; letter-spacing:-.005em; }
+.org-intro-card.is-ic .org-intro-title { color:var(--blue-darker); }
+.org-intro-card.is-mg .org-intro-title { color:var(--gold-dark); }
+.org-intro-text { font-size:12.5px; color:var(--gray-600); line-height:1.55; }
+
+/* ── WHAT YOU NEED TO KNOW ── */
+.wynk { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+.wynk-card { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius-sm); padding:14px 15px 15px; }
+.wynk-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.wynk-title { font-size:13px; font-weight:600; color:var(--gray-900); }
+.wynk-anchor { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:2px 7px; border-radius:8px; background:var(--blue-bg); color:var(--blue-dark); border:1px solid var(--blue-pale); }
+.wynk-text { font-size:12px; color:var(--gray-600); line-height:1.55; }
+.wynk-text strong { color:var(--gray-900); font-weight:600; }
+
+/* ── ROLE COMPETENCIES — TYPES EXPLAINER ── */
+.types-intro { font-size:12.5px; color:var(--gray-600); line-height:1.55; padding:11px 14px; background:var(--blue-bg); border-left:3px solid var(--blue); border-radius:4px; margin-bottom:14px; }
+.types-grid { display:flex; flex-direction:column; gap:10px; }
+.type-card { background:var(--gray-50); border-radius:var(--radius-sm); padding:12px 14px 13px; border:1px solid var(--gray-100); border-left:3px solid; }
+.type-card.is-u { border-left-color:var(--blue-light); }
+.type-card.is-r { border-left-color:var(--blue); }
+.type-card.is-s { border-left-color:var(--gold); }
+.type-head { display:flex; align-items:center; gap:8px; margin-bottom:5px; flex-wrap:wrap; }
+.type-title { font-size:13px; font-weight:600; color:var(--gray-900); }
+.type-tag { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; padding:2px 7px; border-radius:8px; }
+.type-tag.is-u { background:var(--blue-bg); color:var(--blue-dark); border:1px solid var(--blue-pale); }
+.type-tag.is-r { background:#EDF4FF; color:var(--blue-darker); border:1px solid var(--blue-pale); }
+.type-tag.is-s { background:var(--gold-bg); color:var(--gold-dark); border:1px solid var(--gold-light); }
+.type-text { font-size:12px; color:var(--gray-600); line-height:1.55; margin-bottom:6px; }
+.type-examples { font-size:11.5px; color:var(--gray-600); font-style:italic; }
+.type-examples strong { font-style:normal; font-weight:600; color:var(--gray-900); margin-right:4px; }
+
+/* ── CURRENT LEVEL ── */
+.curlev { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius); padding:18px 20px 19px; margin-bottom:18px; }
+.curlev-h { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.curlev-icon { width:36px; height:36px; border-radius:50%; background:var(--blue-bg); border:1px solid var(--blue-pale); display:flex; align-items:center; justify-content:center; color:var(--blue); flex-shrink:0; }
+.curlev-h-text { flex:1; min-width:0; }
+.curlev-h-title { font-size:17px; font-weight:600; color:var(--gray-900); letter-spacing:-.01em; line-height:1.2; }
+.curlev-h-sub { font-size:12px; color:var(--gray-600); margin-top:2px; }
+.curlev-rule { height:1px; background:var(--gray-100); margin-bottom:12px; }
+.curlev-card { background:var(--blue-bg); border:1px solid var(--blue-pale); border-left:3px solid var(--blue); border-radius:var(--radius-sm); padding:12px 14px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.curlev-card.is-mg { background:var(--gold-bg); border-color:var(--gold-light); border-left-color:var(--gold); }
+.curlev-pill { font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:3px 9px; border-radius:10px; background:var(--white); color:var(--blue-dark); border:1px solid var(--blue-pale); flex-shrink:0; }
+.curlev-card.is-mg .curlev-pill { color:var(--gold-dark); border-color:var(--gold-light); }
+.curlev-headline { font-size:13.5px; font-weight:600; color:var(--gray-900); flex-shrink:0; }
+.curlev-text { flex:1; min-width:200px; font-size:12.5px; color:var(--gray-600); line-height:1.55; }
+.curlev-text strong { color:var(--gray-900); font-weight:600; }
+
+/* ── PROGRESSION PATH ── */
+.prog { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius); padding:18px 20px 20px; margin-bottom:18px; }
+.prog-h { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.prog-icon { width:36px; height:36px; border-radius:50%; background:var(--blue-bg); border:1px solid var(--blue-pale); display:flex; align-items:center; justify-content:center; color:var(--blue); flex-shrink:0; }
+.prog-h-text { flex:1; min-width:0; }
+.prog-h-title { font-size:17px; font-weight:600; color:var(--gray-900); letter-spacing:-.01em; line-height:1.2; }
+.prog-h-sub { font-size:12px; color:var(--gray-600); margin-top:2px; }
+.prog-rule { height:1px; background:var(--gray-100); margin-bottom:14px; }
+.prog-intro { font-size:12.5px; color:var(--gray-600); line-height:1.55; margin-bottom:12px; max-width:780px; }
+.prog-types-link { display:inline-flex; align-items:center; gap:8px; margin-bottom:16px; padding:4px 4px 4px 0; cursor:pointer; user-select:none; }
+.prog-types-pill { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:3px 9px; border-radius:10px; background:var(--blue-bg); color:var(--blue-dark); border:1px solid var(--blue-pale); }
+.prog-types-hint { font-size:11.5px; color:var(--gray-600); font-style:italic; }
+
+/* ── COMPETENCY GROUPS (by type) ── */
+.cmp-group { margin-bottom:16px; border-radius:var(--radius-sm); overflow:hidden; border:1px solid var(--gray-100); }
+.cmp-group:last-child { margin-bottom:0; }
+.cmp-group-banner { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--blue-bg); border-bottom:1px solid var(--blue-pale); flex-wrap:wrap; }
+.cmp-group.is-s .cmp-group-banner { background:var(--gold-bg); border-bottom-color:var(--gold-light); }
+.cmp-group-title { font-size:12.5px; font-weight:600; color:var(--blue-darker); letter-spacing:-.005em; }
+.cmp-group.is-s .cmp-group-title { color:var(--gold-dark); }
+.cmp-group-hint { font-size:11.5px; color:var(--gray-600); font-style:italic; flex:1; min-width:120px; }
+.cmp-group-count { font-size:10.5px; font-weight:600; color:var(--gray-600); background:var(--white); padding:2px 8px; border-radius:10px; border:1px solid var(--gray-200); flex-shrink:0; }
+.cmp-group-body { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+.cmp-group-col { padding:0; }
+.cmp-group-col-h { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:9px 14px 8px; background:var(--white); }
+.cmp-group-col.is-now .cmp-group-col-h { color:var(--blue); border-bottom:1px solid var(--gray-100); }
+.cmp-group-col.is-next .cmp-group-col-h { color:var(--gold-dark); border-bottom:1px solid var(--gray-100); background:var(--gold-bg); }
+.cmp-group-col .comp-row { padding:11px 14px; border-bottom:1px solid var(--gray-100); }
+.cmp-group-col .comp-row:last-child { border-bottom:none; }
+
+/* ── NEXT ROLE ── */
+.nextrole { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius); padding:18px 20px 20px; margin-bottom:0; }
+.nextrole-h { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.nextrole-icon { width:36px; height:36px; border-radius:50%; background:var(--gold-bg); border:1px solid var(--gold-light); display:flex; align-items:center; justify-content:center; color:var(--gold-dark); flex-shrink:0; }
+.nextrole-h-text { flex:1; min-width:0; }
+.nextrole-h-title { font-size:17px; font-weight:600; color:var(--gray-900); letter-spacing:-.01em; line-height:1.2; }
+.nextrole-h-sub { font-size:12px; color:var(--gray-600); margin-top:2px; }
+.nextrole-rule { height:1px; background:var(--gray-100); margin-bottom:14px; }
+.nextrole-path { background:var(--blue); border-radius:var(--radius-sm); padding:18px 20px; position:relative; overflow:hidden; margin-bottom:16px; }
+.nextrole-path.is-mg { background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dark) 100%); }
+.nextrole-path .blob { background:rgba(255,255,255,0.06); }
+.nextrole-path-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,0.55); margin-bottom:14px; position:relative; z-index:1; }
+.nextrole-path-flow { display:flex; align-items:center; gap:0; position:relative; z-index:1; }
+.nrp-step { display:flex; flex-direction:column; align-items:center; flex-shrink:0; }
+.nrp-circle { width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; flex-shrink:0; }
+.nrp-circle.current { background:var(--white); color:var(--blue); border:2px solid var(--white); }
+.nrp-circle.next { background:rgba(255,255,255,0.3); color:var(--white); border:2px solid rgba(255,255,255,0.6); }
+.nrp-label { font-size:10.5px; color:var(--white); text-align:center; margin-top:8px; max-width:110px; line-height:1.35; font-weight:500; }
+.nrp-label.next { color:rgba(255,255,255,0.85); }
+.nrp-arrow { width:28px; height:2px; background:rgba(255,255,255,0.45); flex-shrink:0; position:relative; margin-bottom:24px; }
+.nrp-arrow::after { content:''; position:absolute; right:-5px; top:-4px; border-left:8px solid rgba(255,255,255,0.45); border-top:5px solid transparent; border-bottom:5px solid transparent; }
+
+.nextrole-detail { background:var(--gold-bg); border:1px solid var(--gold-light); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:16px 18px 18px; position:relative; overflow:hidden; }
+.nextrole-detail-deco { position:absolute; top:-30px; right:-30px; width:120px; height:120px; border-radius:50%; background:rgba(201,169,110,0.08); pointer-events:none; }
+.nextrole-detail-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--gold-dark); margin-bottom:8px; display:flex; align-items:center; gap:6px; position:relative; z-index:1; }
+.nextrole-detail-arrow { font-size:13px; }
+.nextrole-detail-title { font-size:21px; font-weight:600; color:var(--gray-900); letter-spacing:-.015em; margin-bottom:6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; position:relative; z-index:1; }
+.nextrole-level-pill { font-size:10.5px; font-weight:600; color:var(--white); background:var(--gray-900); padding:3px 9px; border-radius:10px; letter-spacing:.02em; }
+.nextrole-detail-desc { font-size:13px; color:var(--gray-600); line-height:1.6; margin-bottom:14px; max-width:780px; position:relative; z-index:1; }
+.highlights { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; position:relative; z-index:1; }
+.highlight-box { background:var(--white); border:1px solid var(--gold-light); border-radius:var(--radius-sm); padding:11px 12px 12px; font-size:11.5px; color:var(--gray-600); line-height:1.5; }
+.highlight-box::before { content:'→'; color:var(--gold-dark); margin-right:5px; font-weight:600; }
+.highlight-box strong { color:var(--gray-900); font-weight:600; }
+.focus-block { padding-top:12px; border-top:1px dashed var(--gold-light); position:relative; z-index:1; }
+.focus-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--gold-dark); margin-bottom:8px; }
+.focus-badges { display:flex; flex-wrap:wrap; gap:7px; }
+.focus-badge { font-size:11.5px; font-weight:500; color:var(--gray-900); background:var(--white); padding:4px 11px; border-radius:14px; border:1px solid var(--gold-light); cursor:default; }
+
+/* ── ALSO-RELEVANT: tweak legacy comparison row width inside groups ── */
+.cmp-group-col .comp-row .comp-na { font-size:12px; color:var(--gray-400); font-style:italic; }
+
+@media (max-width:850px) {
+  .paths-container { grid-template-columns:1fr; }
+  .ld-grid,.ld-grid.cols-2,.cmp-grid-2,.cmp-grid-3 { grid-template-columns:1fr; }
+  .nav-steps, .wynk { grid-template-columns:1fr; }
+  .org-intro { grid-template-columns:1fr; }
+  .highlights { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:700px) {
+  .comparison { grid-template-columns:1fr; }
+  .cmp-group-body { grid-template-columns:1fr; }
+  .cmp-group-col.is-next .cmp-group-col-h { border-top:1px solid var(--gray-100); }
+  .header-inner { padding:14px 20px; }
+  .container { padding:16px 16px 40px; }
+  .gate-card { padding:32px 24px 28px; }
+  .panel-hint { display:none; }
+  .hero-title { font-size:24px; }
+  .highlights { grid-template-columns:1fr; }
+  .nextrole-detail-title { font-size:18px; }
+  .curlev, .prog, .nextrole { padding:14px 16px 16px; }
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-bg">
+    <div class="gate-blob gb1"></div><div class="gate-blob gb2"></div><div class="gate-blob gb3"></div>
+    <svg class="gate-deco-tl" width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 3 L26 22 L45 24 L26 26 L24 45 L22 26 L3 24 L22 22 Z" stroke="#C9A96E" stroke-width="1" fill="none"/></svg>
+    <svg class="gate-deco-br" width="80" height="40" viewBox="0 0 80 40" fill="none"><path d="M4 20 Q20 4 40 20 Q60 36 76 20" stroke="#C9A96E" stroke-width="1" fill="none"/><path d="M12 28 Q28 12 48 28" stroke="#C9A96E" stroke-width="0.8" fill="none" opacity="0.5"/></svg>
+  </div>
+  <div class="gate-card">
+    <div class="gate-logo">amenitiz</div>
+    <div class="gate-title">Career Compass</div>
+    <div class="gate-sub">Sign in with your Amenitiz email to access your career framework.</div>
+    <div class="gate-field"><label class="gate-label" for="gate-email">Work email</label><input class="gate-input" type="email" id="gate-email" placeholder="you@amenitiz.com" autocomplete="email"></div>
+    <div class="gate-field"><label class="gate-label" for="gate-password">Password</label><input class="gate-input" type="password" id="gate-password" placeholder="••••••••••••" autocomplete="current-password"></div>
+    <div class="gate-error" id="gate-error"></div>
+    <button class="gate-btn" id="gate-submit">Access Career Compass</button>
+    <div class="gate-hint">Access restricted to @amenitiz.com accounts</div>
+  </div>
+</div>
+
+<div id="app">
+<header>
+  <div class="header-bg">
+    <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+    <svg class="deco-svg" width="60" height="60" viewBox="0 0 60 60" fill="none"><path d="M30 4 L32 28 L56 30 L32 32 L30 56 L28 32 L4 30 L28 28 Z" stroke="#C9A96E" stroke-width="1" fill="none" opacity="0.6"/></svg>
+  </div>
+  <div class="header-inner">
+    <div class="logo">amenitiz</div>
+    <div class="header-right">
+      <div class="header-tag">career compass — customer care</div>
+      <button class="logout-btn" id="logout-btn">sign out</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <svg class="hero-deco" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="58" stroke="#C9A96E" stroke-width="0.6" fill="none" opacity="0.4"/>
+      <circle cx="60" cy="60" r="40" stroke="#C9A96E" stroke-width="0.6" fill="none" opacity="0.3"/>
+      <path d="M60 8 L62 56 L108 60 L62 62 L60 110 L58 62 L12 60 L58 56 Z" stroke="#C9A96E" stroke-width="0.8" fill="none" opacity="0.45"/>
+    </svg>
+    <div class="hero-title">Career Compass — Care</div>
+    <div class="hero-subtitle">A clear view of where you are in your career, where you can grow next, and what's expected at every step.</div>
+  </div>
+  <div class="hero-rule"></div>
+
+  <!-- HOW TO NAVIGATE -->
+  <div class="sec-h">
+    <div class="sec-h-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.3"/><path d="M9 4 L10.5 8 L9 12 L7.5 8 Z" fill="currentColor" opacity="0.6"/></svg></div>
+    <span class="sec-h-label">How to navigate the compass</span>
+    <span class="sec-h-rule"></span>
+  </div>
+  <div class="nav-steps">
+    <div class="nav-step"><div class="nav-step-num">1</div><div class="nav-step-body"><strong>Pick your role.</strong> Click any role card in the IC or Manager grid below. The compass adapts to show what's expected at your level.</div></div>
+    <div class="nav-step"><div class="nav-step-num">2</div><div class="nav-step-body"><strong>Explore your path.</strong> See where you are now, what comes next in your career, and which competencies define the progression.</div></div>
+    <div class="nav-step"><div class="nav-step-num">3</div><div class="nav-step-body"><strong>Use the reference.</strong> Level definitions and Core Competencies (universal across Amenitiz) are available in the reference panels below.</div></div>
+  </div>
+
+  <!-- YOUR ORGANIZATIONAL STRUCTURE -->
+  <div class="sec-h">
+    <div class="sec-h-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="10" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="10" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/></svg></div>
+    <span class="sec-h-label">Your organizational structure</span>
+    <span class="sec-h-rule"></span>
+  </div>
+  <div class="org-intro">
+    <div class="org-intro-card is-ic">
+      <div class="org-intro-title">Individual Contributor (IC)</div>
+      <div class="org-intro-text">Go deep in your craft across 4 specialisations — Customer Care, Automation & AI, Workforce, Quality Assurance. Growth means deepening your craft and expanding scope within your discipline. Many specialists make IC3 their long-term home; moving onto the manager track is an <strong>optional</strong> path, not an automatic next step.</div>
+    </div>
+    <div class="org-intro-card is-mg">
+      <div class="org-intro-title">Manager track</div>
+      <div class="org-intro-text">Lead teams across the function. From Team Leader (M3) to Head of Care (M5) to VP of Care. Growth means people leadership, function strategy and broader org influence.</div>
+    </div>
+  </div>
+  <div class="paths-container" id="pathsContainer"></div>
+
+  <!-- WHAT YOU NEED TO KNOW -->
+  <div class="sec-h">
+    <div class="sec-h-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 3 L3 15 L9 13 L15 15 L15 3 L9 5 L3 3 Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 5 L9 13" stroke="currentColor" stroke-width="1.3"/></svg></div>
+    <span class="sec-h-label">What you need to know</span>
+    <span class="sec-h-rule"></span>
+  </div>
+  <div class="wynk">
+    <div class="wynk-card">
+      <div class="wynk-head"><div class="wynk-title">Level Definition</div><span class="wynk-anchor">below</span></div>
+      <div class="wynk-text">Each level (IC2, IC3, M3, etc.) has a clear scope and impact expectation. <strong>Universal across Amenitiz</strong> — an IC3 in Care maps to an IC3 anywhere else in the company.</div>
+    </div>
+    <div class="wynk-card">
+      <div class="wynk-head"><div class="wynk-title">Core Competencies</div><span class="wynk-anchor">below</span></div>
+      <div class="wynk-text">Four company-wide behaviours expected of everyone. They appear in every performance review and evolve in expectation as you grow in level.</div>
+    </div>
+    <div class="wynk-card">
+      <div class="wynk-head"><div class="wynk-title">Role Competencies</div><span class="wynk-anchor">below</span></div>
+      <div class="wynk-text">Specific to your role and track — the technical and leadership skills that define excellence in your discipline. Grouped by type: <strong>Universal, Role-specific, Seniority-gated</strong>.</div>
+    </div>
+  </div>
+
+  <!-- 2) LEVEL DEFINITION (collapsible — opens when clicking a level on the left) -->
+  <div class="panel" id="ldPanel">
+    <div class="panel-header" data-target="ldPanel">
+      <span class="panel-icon">Level Definition</span>
+      <span class="panel-title" id="ldTitle"></span>
+      <span class="panel-hint">click a level on the left, or this header, to open</span>
+      <span class="panel-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="panel-body">
+      <div class="panel-inner" id="ldInner"></div>
+    </div>
+  </div>
+
+  <!-- 3) CORE COMPETENCIES (collapsible — tabs Core / Manager Persona) -->
+  <div class="panel" id="cmpPanel">
+    <div class="panel-header" data-target="cmpPanel">
+      <span class="panel-icon">Core Competencies</span>
+      <span class="panel-title" id="cmpTitle"></span>
+      <span class="panel-hint">click a tab below to switch</span>
+      <span class="panel-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="panel-body">
+      <div class="panel-inner">
+        <div class="cmp-tabs" id="cmpTabs"></div>
+        <div id="cmpContents"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4) ROLE COMPETENCIES — UNDERSTANDING THE TYPES (collapsible) -->
+  <div class="panel" id="typesPanel">
+    <div class="panel-header" data-target="typesPanel">
+      <span class="panel-icon">Role Competencies — Types</span>
+      <span class="panel-title"><span class="panel-title-strong">Understanding the three categories</span> · Universal · Role-specific · Seniority-gated</span>
+      <span class="panel-hint">click to learn how role competencies are grouped</span>
+      <span class="panel-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="panel-body">
+      <div class="panel-inner">
+        <div class="types-intro">Role competencies are grouped by type to help you understand what's expected universally, what's specific to your craft, and what unlocks as you grow in seniority.</div>
+        <div class="types-grid">
+          <div class="type-card is-u">
+            <div class="type-head"><div class="type-title">The foundations</div><span class="type-tag is-u">Universal</span></div>
+            <div class="type-text">Expected at every role at Amenitiz, regardless of track or seniority. The company's shared baseline — what makes someone effective here, no matter what they do.</div>
+            <div class="type-examples"><strong>Examples:</strong> Customer Centricity · Business Acumen · Operational Excellence</div>
+          </div>
+          <div class="type-card is-r">
+            <div class="type-head"><div class="type-title">Your craft</div><span class="type-tag is-r">Role-specific</span></div>
+            <div class="type-text">The technical and functional skills unique to your discipline. As you grow within a track, you go deeper here — this is what defines your expertise.</div>
+            <div class="type-examples"><strong>Examples:</strong> Product Knowledge · CRM Architecture · Customer Empathy & Communication · Quality Focus</div>
+          </div>
+          <div class="type-card is-s">
+            <div class="type-head"><div class="type-title">Leadership edge</div><span class="type-tag is-s">Seniority-gated</span></div>
+            <div class="type-text">Unlock as you grow into broader scope — typically from IC3 upward. About influence, mentorship and strategy. Often the difference between executing well and leading a function.</div>
+            <div class="type-examples"><strong>Examples:</strong> Influence & Persuasion · Relationship Management · Strategic Thinking · Decisiveness</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4) YOUR CURRENT LEVEL -->
+  <div class="curlev" id="curlev">
+    <div class="curlev-h">
+      <div class="curlev-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="2" fill="currentColor"/></svg></div>
+      <div class="curlev-h-text">
+        <div class="curlev-h-title">Your current level</div>
+        <div class="curlev-h-sub">Where you are today</div>
+      </div>
+    </div>
+    <div class="curlev-rule"></div>
+    <div class="curlev-card" id="curlevCard"></div>
+  </div>
+
+  <!-- 5) YOUR PROGRESSION PATH (grouped by type) -->
+  <div class="prog">
+    <div class="prog-h">
+      <div class="prog-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 14 L5 10 L8 12 L11 6 L14 8 L16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+      <div class="prog-h-text">
+        <div class="prog-h-title">Your progression path</div>
+        <div class="prog-h-sub">What you do now and what comes next at each competency</div>
+      </div>
+    </div>
+    <div class="prog-rule"></div>
+    <div class="prog-intro">These are the specific skills and behaviours we expect at your role. Each competency shows where you are now and what's expected at the next level. Used in performance reviews alongside Core Competencies.</div>
+    <div class="prog-types-link" onclick="document.getElementById('typesPanel').classList.add('is-open'); document.getElementById('typesPanel').scrollIntoView({behavior:'smooth',block:'start'});">
+      <span class="prog-types-pill">Role Competencies — Understanding the Types</span>
+      <span class="prog-types-hint">— tap to see how competencies are grouped</span>
+    </div>
+    <div id="progGroups"></div>
+  </div>
+
+  <!-- 8) YOUR NEXT ROLE -->
+  <div class="nextrole" id="nextroleBlock">
+    <div class="nextrole-h">
+      <div class="nextrole-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9 L14 9 M10 5 L14 9 L10 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+      <div class="nextrole-h-text">
+        <div class="nextrole-h-title">Your next role</div>
+        <div class="nextrole-h-sub">Ready to look ahead? Here's the big picture of what changes</div>
+      </div>
+    </div>
+    <div class="nextrole-rule"></div>
+    <div class="nextrole-path" id="nextrolePath"></div>
+    <div class="nextrole-detail" id="nextroleDetail"></div>
+  </div>
+
+  <!-- 7) YOUR FULL CAREER PATH (moved below "Your next role") -->
+  <div class="sec-h" style="margin-top:22px;">
+    <div class="sec-h-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 9 L16 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="3.5" cy="9" r="2" stroke="currentColor" stroke-width="1.3" fill="white"/><circle cx="9" cy="9" r="2" stroke="currentColor" stroke-width="1.3" fill="currentColor"/><circle cx="14.5" cy="9" r="2" stroke="currentColor" stroke-width="1.3" fill="white"/></svg></div>
+    <span class="sec-h-label">Your full career path</span>
+    <span class="sec-h-rule"></span>
+  </div>
+  <div class="journey-card">
+    <div class="blob jb1"></div><div class="blob jb2"></div>
+    <svg class="journey-deco" width="50" height="50" viewBox="0 0 50 50" fill="none"><path d="M10 25 Q18 8 25 25 Q32 42 40 25" stroke="#C9A96E" stroke-width="1.2" fill="none"/><path d="M15 35 Q22 18 30 35" stroke="#C9A96E" stroke-width="1" fill="none" opacity="0.5"/></svg>
+    <div class="journey-label">all stops on your track — click any step to jump there</div>
+    <div class="journey" id="journey"></div>
+    <div class="laterals" id="lateralsRow" style="display:none"></div>
+  </div>
+
+</div>
+</div>
+
+<script>
+// ── AUTH ──
+const PASS='Raisethebar', DOMAIN='@amenitiz.com', SESSION_KEY='cc_care_auth';
+function checkSession() { return sessionStorage.getItem(SESSION_KEY)==='1'; }
+function unlock() { sessionStorage.setItem(SESSION_KEY,'1'); document.getElementById('gate').classList.add('hidden'); document.getElementById('app').classList.add('visible'); }
+function lock() { sessionStorage.removeItem(SESSION_KEY); document.getElementById('gate').classList.remove('hidden'); document.getElementById('app').classList.remove('visible'); document.getElementById('gate-email').value=''; document.getElementById('gate-password').value=''; document.getElementById('gate-error').textContent=''; }
+document.getElementById('gate-submit').addEventListener('click', function() {
+  const email=document.getElementById('gate-email').value.trim().toLowerCase();
+  const pass=document.getElementById('gate-password').value;
+  const errEl=document.getElementById('gate-error'), emailEl=document.getElementById('gate-email'), passEl=document.getElementById('gate-password');
+  emailEl.classList.remove('error'); passEl.classList.remove('error'); errEl.textContent='';
+  if (!email.endsWith(DOMAIN)) { emailEl.classList.add('error'); errEl.textContent='Please use your @amenitiz.com email address.'; return; }
+  if (pass!==PASS) { passEl.classList.add('error'); errEl.textContent='Incorrect password. Please try again.'; return; }
+  unlock();
+});
+['gate-email','gate-password'].forEach(id => { document.getElementById(id).addEventListener('keydown', function(e) { if (e.key==='Enter') document.getElementById('gate-submit').click(); }); });
+document.getElementById('logout-btn').addEventListener('click', lock);
+if (checkSession()) unlock();
+
+// ── DATA ──
+const roles = {
+  "customer_care_specialist": { "label":"Customer Care Specialist","level":"IC2","track":"IC","nextId":"sr_customer_care_specialist","nextLabel":"Sr Customer Care Specialist","nextLevel":"IC3","journeyIds":["customer_care_specialist","sr_customer_care_specialist","customer_care_team_leader","customer_care_manager","head_of_care","vp_of_care"],"summary":"Provides front-line support to Amenitiz clients, ensuring product adoption and customer satisfaction. Troubleshoots issues, guides users and fosters strong client relationships. Collaborates with internal teams to improve support processes and enhance the overall customer experience.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Completes support tasks on time with guidance. Prioritises daily workload, pays attention to detail and follows established care processes consistently.","next":"Optimises own workflows autonomously. Manages a higher-complexity ticket queue efficiently, identifies process inefficiencies and proposes improvements."},
+    {"name":"Business Acumen","type":"Universal","now":"Understands key SaaS and hospitality metrics (C-SAT, NPS, contact rate, retention). Recognises the immediate impact of own support quality on customer satisfaction.","next":"Applies SaaS metrics in day-to-day decisions. Understands the broader implications of support quality on retention, churn and LTV."},
+    {"name":"Customer Centricity","type":"Universal","now":"Actively listens to customer feedback, understands customer needs and focuses on delivering value in every interaction.","next":"Proactively anticipates customer needs before they escalate. Builds trust with complex accounts and influences customer decisions through deep understanding of their context."},
+    {"name":"Product Knowledge","type":"Role-specific","now":"Applies in-depth product knowledge to meet customer needs. Communicates product value effectively and aligns solutions with customer goals.","next":"Applies expert-level product knowledge to handle the most complex customer scenarios. Acts as product reference for junior specialists and contributes structured feedback to Product."},
+    {"name":"Customer Empathy & Communication","type":"Role-specific","now":"Demonstrates active listening and acknowledges customer emotions appropriately. Communicates in a warm, clear and human tone.","next":"Provides highly personalised assistance that recognises context, prior interactions and customer preferences. Uses advanced emotional intelligence to de-escalate and build loyalty."},
+    {"name":"Problem Investigation & Troubleshooting","type":"Role-specific","now":"Investigates customer issues using established processes and tools. Identifies root causes and applies standard solutions.","next":"Leverages expertise to independently diagnose complex customer issues, identify root causes and provide workarounds. Acts as escalation point for the team."},
+    {"name":"CRM Architecture","type":"Role-specific","now":"Navigates the CRM to log customer interactions, update records and follow established workflows. Accesses customer information quickly to provide accurate support.","next":"Uses the CRM independently to manage complex cases and ensure smooth case progression. Utilises CRM features (filters, views, notes, timelines) to drive resolution quality."},
+    {"name":"Relationship Management","type":"Seniority-gated","now":"Demonstrates active listening and empathy. Addresses immediate customer needs and resolves minor conflicts constructively.","next":"Maintains strong relationships by understanding and addressing the complex needs of customers. Resolves interpersonal issues and promotes loyalty through trust-building communication."},
+    {"name":"Influence & Persuasion","type":"Seniority-gated","now":"Presents ideas clearly to peers, gaining support for simple solutions.","next":"Persuades stakeholders through logical reasoning and data-driven arguments. Acts as a trusted voice in cross-functional conversations about the customer experience."}
+  ]},
+  "sr_customer_care_specialist": { "label":"Sr Customer Care Specialist","level":"IC3","track":"IC","nextId":"","nextLabel":"—","nextLevel":"—","journeyIds":["customer_care_specialist","sr_customer_care_specialist","customer_care_team_leader","customer_care_manager","head_of_care","vp_of_care"],"summary":"A key player in delivering exceptional customer support while driving process improvements, mentoring team members and optimising the overall support experience. Expert-level problem-solving combined with a proactive approach to reducing inefficiencies, with deep understanding of the Amenitiz platform and customer needs.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Optimises own workflows autonomously. Manages a higher-complexity ticket queue efficiently, identifies process inefficiencies and proposes improvements.","next":"Becomes the process reference for the team. Designs new workflows that peers adopt and leads cross-team process improvements without requiring formal authority."},
+    {"name":"Business Acumen","type":"Universal","now":"Applies SaaS metrics in day-to-day decisions. Understands the broader implications of support quality on retention, churn and LTV.","next":"Connects Care metrics to business outcomes. Surfaces trends to leadership and shapes how the team thinks about retention, churn and LTV from the front-line view."},
+    {"name":"Customer Centricity","type":"Universal","now":"Proactively anticipates customer needs before they escalate. Builds trust with complex accounts and influences customer decisions through deep understanding of their context.","next":"Becomes the customer-empathy reference on the team. Mentors junior specialists on advanced de-escalation and personalisation techniques, raising the bar across the function."},
+    {"name":"Product Knowledge","type":"Role-specific","now":"Applies expert-level product knowledge to handle the most complex customer scenarios. Acts as product reference for junior specialists and contributes structured feedback to Product.","next":"Owns the structured feedback loop with Product. Prioritises gaps, frames customer needs in product terms and contributes to product strategy from a Care lens."},
+    {"name":"Customer Empathy & Communication","type":"Role-specific","now":"Provides highly personalised assistance that recognises context, prior interactions and customer preferences. Uses advanced emotional intelligence to de-escalate and build loyalty.","next":"Sets the bar for human-centred communication. Coaches peers informally and documents best practices that the team adopts as standards."},
+    {"name":"Problem Investigation & Troubleshooting","type":"Role-specific","now":"Leverages expertise to independently diagnose complex customer issues, identify root causes and provide workarounds. Acts as escalation point for the team.","next":"Owns the most complex investigation cases end-to-end. Develops repeatable diagnostic frameworks that peers can apply, reducing time-to-resolution across the team."},
+    {"name":"CRM Architecture","type":"Role-specific","now":"Uses the CRM independently to manage complex cases and ensure smooth case progression. Utilises CRM features (filters, views, notes, timelines) to drive resolution quality.","next":"Leads CRM optimisation projects. Defines workflows, views and best practices that peers adopt and trains them on advanced usage."},
+    {"name":"Relationship Management","type":"Seniority-gated","now":"Maintains strong relationships by understanding and addressing the complex needs of customers. Resolves interpersonal issues and promotes loyalty through trust-building communication.","next":"Builds trusted relationships with the most strategic accounts and complex customers. Acts as a relationship reference for the team and is sought out for the hardest conversations."},
+    {"name":"Influence & Persuasion","type":"Seniority-gated","now":"Persuades stakeholders through logical reasoning and data-driven arguments. Acts as a trusted voice in cross-functional conversations about the customer experience.","next":"Influences cross-functional partners (Product, Sales, Marketing) on Care priorities. Trusted voice in cross-team discussions and represents the customer perspective without needing formal authority."}
+  ]},
+  "automation_and_ai_specialist": { "label":"Automation & AI Specialist","level":"IC2","track":"IC","nextId":"sr_automation_and_ai_specialist","nextLabel":"Sr Automation & AI Specialist","nextLevel":"IC3","journeyIds":["automation_and_ai_specialist","sr_automation_and_ai_specialist","workforce_and_tooling_manager","head_of_care","vp_of_care"],"summary":"Supports Customer Care by improving tools, workflows and automation to boost efficiency and customer experience. Maintains support systems, monitors AI accuracy, troubleshoots issues and identifies opportunities for process improvements. Acts as first-line support and collaborates with teams to ensure smooth operations.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Completes automation and tooling tasks on time with guidance. Prioritises daily work, understands workflows and identifies inefficiencies.","next":"Owns and maintains all production workflows supporting Care operations across n8n, Supabase, Replit and Intercom. Monitors automation health, troubleshoots failures and iterates on existing flows autonomously."},
+    {"name":"Business Acumen","type":"Universal","now":"Understands key SaaS and Care metrics (C-SAT, contact rate, resolution rate). Recognises the immediate impact of automation quality on team efficiency.","next":"Applies Care metrics to prioritise automation investments. Understands how tooling decisions impact agent productivity, resolution quality and customer satisfaction at scale."},
+    {"name":"Customer Centricity","type":"Universal","now":"Proactively solves customer problems by improving the tools and automations that support the care team.","next":"Drives automation and AI improvements that directly enhance the customer experience. Acts as first-line support for L1/L2 tooling questions from Care agents — treating internal users with the same care principles applied to external customers."},
+    {"name":"Innovation Mindset","type":"Role-specific","now":"Proposes simple improvements to existing processes. Applies creativity to solve immediate automation challenges.","next":"Designs and builds new tools, dashboards or internal apps that improve agent productivity and customer experience. Thinks outside the box and identifies solutions that don't yet exist."},
+    {"name":"Analytical Thinking","type":"Role-specific","now":"Collects and interprets data to identify trends or patterns with supervision. Tracks basic performance metrics.","next":"Owns Care performance reporting (weekly reports, SLA tracking, trend analysis). Surfaces insights from data to leadership — flags risks, opportunities and wins proactively."},
+    {"name":"System Thinking","type":"Role-specific","now":"Understands how components relate within different areas, teams and systems.","next":"Understands how all systems connect — Intercom, n8n, Supabase, Replit, CRM — and diagnoses issues across the full stack independently. Acts as the internal subject-matter expert on automation."},
+    {"name":"Performance Optimisation","type":"Role-specific","now":"Identifies basic performance issues and applies simple optimisations under guidance.","next":"Monitors AI resolution rates and conversation quality for Bellman (Fin AI). Identifies content gaps, escalation patterns and accuracy issues. Drives improvements to automation performance proactively."},
+    {"name":"Planning & Execution","type":"Seniority-gated","now":"Develops basic plans to meet objectives. Manages resources effectively for small-scale projects.","next":"Manages multiple workstreams simultaneously — Intercom configuration, automation maintenance, reporting and process improvement. Deploys new channel processes as directed by leadership."},
+    {"name":"Risk Management","type":"Seniority-gated","now":"Identifies and reports risks within their scope. Escalates tooling issues promptly.","next":"Proactively monitors automation health and AI quality to prevent issues before they impact the team. Maintains thorough documentation so the team stays aligned on how systems work."}
+  ]},
+  "sr_automation_and_ai_specialist": { "label":"Senior Automation & AI Specialist","level":"IC3","track":"IC","nextId":"","nextLabel":"—","nextLevel":"—","journeyIds":["automation_and_ai_specialist","sr_automation_and_ai_specialist","workforce_and_tooling_manager","head_of_care","vp_of_care"],"summary":"Owns the operational infrastructure behind Customer Care — the tools, workflows, automations and AI systems that power how the team works every day. Primary point of contact for Intercom configuration, including Bellman (Fin AI). Manages the automation layer (n8n, Supabase, Replit), monitors performance through dashboards and reporting, and drives process improvements that directly impact agent productivity, resolution quality and customer satisfaction. Acts as the internal subject-matter expert on Care automation, supporting L1/L2 tooling questions from agents and coordinating with Product, Engineering and RevOps on cross-functional needs.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Owns and maintains all production workflows supporting Care operations across n8n, Supabase, Replit and Intercom. Monitors automation health, troubleshoots failures and iterates on existing flows autonomously. Ensures the operational backbone of Care runs reliably day-to-day.","next":"Defines operational standards for the Care automation layer. Leads complex automation redesigns and raises the resilience bar — fewer incidents, faster recovery, cleaner documentation."},
+    {"name":"Business Acumen","type":"Universal","now":"Applies Care metrics to prioritise automation investments. Understands how tooling decisions impact agent productivity, resolution quality and customer satisfaction.","next":"Uses Care performance data to shape automation roadmap conversations. Builds the business case for new tooling investments and connects automation outcomes to commercial results."},
+    {"name":"Customer Centricity","type":"Universal","now":"Drives automation and AI improvements that directly enhance the customer experience. Surfaces insights from data to ensure the Care infrastructure serves both external customers and the agents who support them. Acts as first-line support for L1/L2 tooling questions from Care agents — treating internal users with the same care principles applied to external customers.","next":"Champions automation and AI as tools to deliver a better customer experience. Ensures every system change is evaluated through the lens of agent productivity and customer outcome."},
+    {"name":"Innovation Mindset","type":"Role-specific","now":"Designs and builds new tools, dashboards or internal apps that improve agent productivity and customer experience. Thinks outside the box and identifies solutions that don't yet exist within the current Care tech stack.","next":"Identifies and tests emerging AI and automation capabilities ahead of demand. Brings new ideas into the Care tech stack and pilots them before scaling."},
+    {"name":"Analytical Thinking","type":"Role-specific","now":"Owns Care performance reporting (weekly reports, SLA tracking, trend analysis). Surfaces insights from data to leadership — flags risks, opportunities and wins proactively.","next":"Defines the analytics framework for Care operations. Builds scalable, reusable dashboards that the leadership team relies on and trains others to use them."},
+    {"name":"System Thinking","type":"Role-specific","now":"Understands how all systems connect — Intercom, n8n, Supabase, Replit, CRM — and diagnoses issues across the full stack independently. Acts as the internal subject-matter expert on automation and the go-to person for how things work and how they could work better.","next":"Designs the architecture of the Care automation ecosystem. Ensures systems are scalable, documented and resilient. Becomes the trusted voice in cross-functional tooling decisions."},
+    {"name":"Performance Optimisation","type":"Role-specific","now":"Monitors AI resolution rates and conversation quality for Bellman (Fin AI). Identifies content gaps, escalation patterns and accuracy issues. Drives improvements to automation performance proactively.","next":"Defines performance benchmarks for AI and automation across Care. Owns the AI optimisation cycle and contributes to roadmap decisions on Fin AI and automation tooling."},
+    {"name":"Planning & Execution","type":"Seniority-gated","now":"Manages multiple workstreams simultaneously — Intercom configuration, automation maintenance, reporting and process improvement. Deploys new channel processes as directed by leadership and ensures smooth rollout across markets.","next":"Owns the planning and execution of multi-quarter Care technology initiatives. Coordinates with Product, Engineering and RevOps to deliver tooling projects on time and on scope."},
+    {"name":"Risk Management","type":"Seniority-gated","now":"Proactively monitors automation health and AI quality to prevent issues before they impact the team. Maintains thorough documentation of how systems work, configuration choices and recovery procedures so the team stays aligned and resilient to handovers.","next":"Defines risk management standards for the Care tech stack. Builds business continuity through robust monitoring, documentation and incident response — making the system resilient even as the team grows."},
+    {"name":"Influence & Persuasion","type":"Seniority-gated","now":"Communicates technical decisions clearly to non-technical stakeholders. Builds alignment with Product, Engineering and RevOps on tooling priorities through structured proposals and data-driven arguments. Documents decisions so cross-functional partners stay aligned.","next":"Becomes the trusted technical voice in cross-functional discussions. Influences tooling priorities and architectural decisions without formal authority — through clarity, structured thinking and credibility."}
+  ]},
+  "workforce_and_tooling_specialist": { "label":"Workforce Specialist","level":"IC2","track":"IC","nextId":"sr_workforce_and_tooling_specialist","nextLabel":"Sr Workforce Specialist","nextLevel":"IC3","journeyIds":["workforce_and_tooling_specialist","sr_workforce_and_tooling_specialist","workforce_and_tooling_manager","head_of_care","vp_of_care"],"summary":"Supports Customer Care operations by maintaining workforce planning processes — forecasting, scheduling, real-time queue monitoring — and Care tooling configurations (Intercom, scheduling tools, reporting dashboards). Produces weekly and monthly performance reports, troubleshoots tooling issues end-to-end and identifies improvements that keep the operational backbone of Care running smoothly. Acts as a hands-on contributor working closely with the Sr Workforce Specialist and Workforce & Tooling Manager.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Works autonomously on assigned WFM and tooling tasks while collaborating effectively with the Care team. Manages own time across recurring obligations (forecasting cycles, schedule updates, weekly reports) and ad-hoc requests. Follows established processes consistently and meets agreed deadlines without escalation.","next":"Optimises own workflows autonomously. Balances multiple priorities — forecasting, scheduling, real-time monitoring, reporting — efficiently. Identifies and removes inefficiencies in WFM and tooling processes proactively."},
+    {"name":"Business Acumen","type":"Universal","now":"Understands the Care metrics that WFM and tooling directly impact — occupancy, shrinkage, service level, FRT, contact volume per channel. Recognises how an inaccurate forecast or a broken automation translates into agent overload or missed SLAs.","next":"Applies workforce metrics in day-to-day decisions. Understands the broader implications of staffing accuracy on team performance, cost efficiency and CSAT."},
+    {"name":"Customer Centricity","type":"Universal","now":"Recognises that WFM and Care tooling are not back-office functions — they directly determine whether customers wait 30 seconds or 30 minutes for help. Designs schedules and tooling outputs with the customer impact in mind, not just internal convenience.","next":"Ensures staffing levels and tooling reliability consistently support the team's ability to deliver high-quality customer service across all markets and channels."},
+    {"name":"Analytical Thinking","type":"Role-specific","now":"Pulls and structures data from Intercom, scheduling tools and reporting platforms to produce standard weekly and monthly reports. Uses Excel/Sheets confidently — pivot tables, VLOOKUP/XLOOKUP, conditional logic, basic charts. Builds clear PowerPoint/Slides decks that communicate findings without needing a verbal walkthrough.","next":"Analyses data effectively to inform staffing decisions, identify trends and solve workforce planning problems. Builds reusable models and reports that scale with the team."},
+    {"name":"Quality Focus","type":"Role-specific","now":"Reviews own work carefully before publishing — schedules checked for double-bookings and coverage gaps, reports verified for formula errors, tooling configurations tested against requirements. Catches inconsistencies in data and follows up on corrections promptly.","next":"Ensures WFM and tooling deliverables consistently meet or exceed standards. Sets quality bars for the team and reviews peers' outputs constructively."},
+    {"name":"Problem Solving","type":"Role-specific","now":"Diagnoses common WFM and tooling issues independently — schedule conflicts, broken Intercom rules, dashboard errors, reporting discrepancies. Uses structured troubleshooting (reproduce → isolate → fix → verify) and escalates complex issues with a clear write-up of what was tried.","next":"Diagnoses complex, cross-system issues independently. Acts as troubleshooting reference for the team and identifies recurring problem patterns that warrant systemic fixes."},
+    {"name":"Process Improvement","type":"Role-specific","now":"Spots inefficiencies in day-to-day WFM and tooling work — manual steps that could be automated, reports that take too long to build, processes that produce errors. Proposes practical, low-effort improvements and implements those within own scope.","next":"Drives process improvements end-to-end. Designs new workflows, automates manual steps and measures the impact on team performance."},
+    {"name":"Planning & Execution","type":"Seniority-gated","now":"Plans own week against recurring obligations and ad-hoc requests. Makes day-to-day decisions on prioritisation and trade-offs within own scope, escalating decisions with broader implications. Delivers committed work on time.","next":"Owns complex WFM projects end-to-end — forecasting refreshes, scheduling tool migrations, real-time management initiatives. Makes confident decisions on trade-offs and stakeholder alignment."},
+    {"name":"Communication","type":"Seniority-gated","now":"Writes clear, structured messages and reports — Slack updates that don't need follow-up questions, reports that don't need a verbal walkthrough. Adapts tone for different audiences (peers, Team Leaders, Managers) and documents own work so others can pick it up.","next":"Communicates persuasively to senior stakeholders. Presents data-driven recommendations confidently and influences decisions on staffing and tooling priorities."}
+  ]},
+  "sr_workforce_and_tooling_specialist": { "label":"Sr Workforce Specialist","level":"IC3","track":"IC","nextId":"","nextLabel":"—","nextLevel":"—","journeyIds":["workforce_and_tooling_specialist","sr_workforce_and_tooling_specialist","workforce_and_tooling_manager","head_of_care","vp_of_care"],"summary":"Drives strategic workforce planning, optimising staffing, forecasting and real-time operations to enhance efficiency and service levels. Provides data-driven insights, mentors junior team members and collaborates with leadership to improve workforce strategies and overall team performance.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Optimises workforce planning processes and balances multiple priorities efficiently. Maintains high attention to detail in forecasting and scheduling.","next":"Becomes the workforce-process reference for the team. Owns end-to-end ownership of forecasting, scheduling and real-time queue management. Designs new operational standards that peers adopt."},
+    {"name":"Business Acumen","type":"Universal","now":"Applies workforce metrics (occupancy, shrinkage, service levels) in day-to-day decisions. Understands the broader implications of staffing accuracy on team performance.","next":"Connects workforce metrics to broader business outcomes — cost, retention, CSAT. Influences Care leadership's understanding of how staffing accuracy drives commercial results."},
+    {"name":"Customer Centricity","type":"Universal","now":"Ensures staffing levels support the team's ability to deliver high-quality customer service consistently.","next":"Designs staffing and scheduling solutions that proactively anticipate customer demand patterns across markets and channels — moving from reactive coverage to predictive planning."},
+    {"name":"Analytical Thinking","type":"Role-specific","now":"Analyses data effectively to inform staffing decisions and solve workforce planning problems.","next":"Builds scalable reusable models (forecasts, dashboards, capacity plans) that the wider team relies on. Develops advanced analysis techniques and shares them with peers."},
+    {"name":"Innovation Mindset","type":"Role-specific","now":"Identifies and implements innovative solutions to workforce planning challenges. Encourages creative thinking within the team.","next":"Identifies and pilots emerging workforce management practices and tooling — bringing new ideas into the team without waiting for them to be assigned."},
+    {"name":"Quality Focus","type":"Role-specific","now":"Ensures workforce planning deliverables consistently meet or exceed standards. Supports others on WFM processes and best practices.","next":"Sets the quality bar for the WFM function. Reviews peers' outputs constructively and defines repeatable quality checks that the team adopts."},
+    {"name":"Influence & Persuasion","type":"Seniority-gated","now":"Persuades stakeholders through logical reasoning and data-driven arguments on workforce planning matters.","next":"Becomes a trusted voice in cross-functional decisions (with Care leadership, Product, Engineering, RevOps). Influences staffing and tooling decisions without formal authority."},
+    {"name":"Planning & Execution","type":"Seniority-gated","now":"Owns complex workforce planning projects. Manages multiple workstreams — forecasting, scheduling, real-time management — simultaneously.","next":"Leads multi-quarter WFM initiatives end-to-end. Coordinates with stakeholders across functions and delivers complex projects without close supervision."}
+  ]},
+  "workforce_and_tooling_manager": { "label":"Workforce & Tooling Manager","level":"M4","track":"Manager","nextId":"head_of_care","nextLabel":"Head of Care","nextLevel":"M5","journeyIds":["workforce_and_tooling_manager","head_of_care","vp_of_care"],"summary":"Optimises staffing efficiency and ensures the customer care team is equipped with the right tools and systems to deliver exceptional service. Combines strategic workforce planning with tool management to enhance operational performance. Utilises forecasting data, monitors real-time performance and collaborates with cross-functional teams to ensure resource allocation aligns with business needs.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Optimises staffing efficiency and Care tooling to enhance operational performance. Drives continuous process improvements and automation across the function.","next":"Sets operational standards for workforce and tooling across the Care function. Leads complex process redesigns and ensures delivery against company-level efficiency KPIs."},
+    {"name":"Business Acumen","type":"Universal","now":"Uses workforce and tooling metrics to prioritise resource allocation and tooling investments. Understands how staffing efficiency impacts CSAT and cost.","next":"Integrates workforce and tooling strategy into the broader Care and business plan. Shapes decisions that impact cost efficiency, scalability and service quality at company level."},
+    {"name":"Customer Centricity","type":"Universal","now":"Designs workforce and tooling solutions that enable the Care team to deliver exceptional customer experiences at scale.","next":"Champions workforce and tooling decisions that are driven by customer experience outcomes. Ensures every operational choice improves the team's ability to serve customers effectively."},
+    {"name":"Analytical Thinking","type":"Role-specific","now":"Applies advanced analysis to drive workforce and tooling insights. Builds scalable dashboards and forecasting models.","next":"Defines the analytics and forecasting framework for Care operations. Uses data to drive strategic decisions on staffing, tooling and automation investment."},
+    {"name":"Innovation Mindset","type":"Role-specific","now":"Leads the adoption of new workforce management and tooling technologies. Identifies automation opportunities and drives their implementation.","next":"Defines the innovation roadmap for Care operations. Identifies emerging technologies and builds the business case for their adoption across the function."},
+    {"name":"Quality Focus","type":"Role-specific","now":"Designs and implements quality frameworks for workforce planning and Care tooling. Monitors and evaluates metrics to ensure compliance.","next":"Sets the quality standard for all operational and tooling outputs. Ensures Care systems and processes are reliable, scalable and consistently improving."},
+    {"name":"Influence & Persuasion","type":"Seniority-gated","now":"Influences cross-functional teams and drives consensus on staffing strategy, tooling investments and operational improvements.","next":"Shapes the Care operational strategy through cross-functional partnerships. Drives alignment with Product, Engineering and leadership on tooling and workforce priorities."},
+    {"name":"Planning & Execution","type":"Seniority-gated","now":"Defines and executes the roadmap for workforce and tooling initiatives. Ensures delivery against Care operational KPIs through structured planning.","next":"Owns the strategic planning cycle for Care operations. Ensures workforce and tooling initiatives are aligned with business goals and delivered on time and on budget."}
+  ]},
+  "quality_assurance_specialist": { "label":"Quality Assurance Specialist","level":"IC2","track":"IC","nextId":"sr_quality_assurance_specialist","nextLabel":"Sr Quality Assurance Specialist","nextLevel":"IC3","journeyIds":["quality_assurance_specialist","sr_quality_assurance_specialist"],"summary":"Ensures the delivery of high-quality service at Amenitiz by implementing quality assurance processes, executing test plans, analysing performance data and working with cross-functional teams to maintain industry standards and improve reliability.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Completes QA tasks on time with guidance. Pays attention to detail and follows established quality processes consistently.","next":"Optimises QA workflows and balances multiple priorities efficiently. Maintains high attention to detail, identifying and correcting errors proactively."},
+    {"name":"Business Acumen","type":"Universal","now":"Understands how QA contributes to customer satisfaction and team performance. Recognises the immediate impact of quality issues on the customer experience.","next":"Applies quality metrics in day-to-day decisions. Understands the broader implications of QA performance on CSAT, NPS and operational efficiency."},
+    {"name":"Customer Centricity","type":"Universal","now":"Actively listens to customer feedback and focuses on delivering support that meets quality standards.","next":"Proactively identifies quality gaps that impact the customer experience and proposes systemic improvements."},
+    {"name":"Quality Focus","type":"Role-specific","now":"Completes tasks according to defined quality standards. Identifies and reports quality issues in own outputs.","next":"Ensures deliverables consistently meet or exceed standards. Supports others on quality processes and best practices. Drives QA improvements across the team."},
+    {"name":"Product Knowledge","type":"Role-specific","now":"Applies in-depth product knowledge to evaluate support quality accurately and flag gaps between product behaviour and agent responses.","next":"Uses expert-level product knowledge to design QA criteria that reflect real customer needs and complex product scenarios."},
+    {"name":"Pedagogy & Facilitation","type":"Role-specific","now":"Demonstrates understanding of fundamental teaching methods. Delivers pre-designed learning content to small groups with guidance.","next":"Designs and facilitates QA feedback sessions tailored to specific audience needs. Uses a variety of methods to enhance agent learning from quality reviews."},
+    {"name":"Relationship Management","type":"Seniority-gated","now":"Demonstrates active listening and empathy. Addresses immediate needs and resolves minor conflicts constructively.","next":"Maintains strong relationships with agents and team leads by delivering quality feedback constructively and promoting a culture of improvement."},
+    {"name":"Influence & Persuasion","type":"Seniority-gated","now":"Presents QA findings clearly to peers, gaining support for quality improvements.","next":"Persuades stakeholders through logical reasoning and data-driven arguments. Drives adoption of quality standards across the team."}
+  ]},
+  "sr_quality_assurance_specialist": { "label":"Sr Quality Assurance Specialist","level":"IC3","track":"IC","nextId":"","nextLabel":"—","nextLevel":"—","journeyIds":["quality_assurance_specialist","sr_quality_assurance_specialist"],"summary":"Defines and implements quality strategies to ensure Amenitiz's products and services meet high standards. Oversees QA processes, analyses data to identify areas for improvement and collaborates with cross-functional teams to optimise workflows. Supports team training and drives innovation in quality control processes.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Optimises QA workflows and balances multiple priorities efficiently. Maintains high attention to detail, identifying and correcting errors proactively.","next":"Becomes the QA process reference. Designs new quality workflows that the team adopts and leads cross-team quality improvements without requiring formal authority."},
+    {"name":"Business Acumen","type":"Universal","now":"Applies quality metrics in day-to-day decisions. Understands the broader implications of QA performance on CSAT, NPS and operational efficiency.","next":"Connects QA metrics to broader business outcomes. Surfaces trends to leadership and shapes how the Care team thinks about quality as a driver of retention and customer satisfaction."},
+    {"name":"Customer Centricity","type":"Universal","now":"Proactively identifies quality gaps that impact the customer experience and proposes systemic improvements.","next":"Anticipates customer-experience risks before they show up in reviews. Designs proactive quality checks that catch issues earlier in the customer journey."},
+    {"name":"Quality Focus","type":"Role-specific","now":"Ensures deliverables consistently meet or exceed standards. Supports others on quality processes and best practices. Drives QA improvements across the team.","next":"Sets the quality bar for the Care function. Builds repeatable quality frameworks that scale with the team and become the standard others reference."},
+    {"name":"Product Knowledge","type":"Role-specific","now":"Uses expert-level product knowledge to design QA criteria that reflect real customer needs and complex product scenarios.","next":"Becomes the QA product reference. Ensures QA criteria stay current as the product evolves and contributes structured feedback to Product on recurring quality patterns."},
+    {"name":"Pedagogy & Facilitation","type":"Role-specific","now":"Designs and facilitates QA feedback sessions tailored to specific audience needs. Uses a variety of methods to enhance agent learning from quality reviews.","next":"Becomes the team's go-to coach on quality. Develops feedback frameworks and facilitation approaches that peers adopt to deliver better quality conversations."},
+    {"name":"Relationship Management","type":"Seniority-gated","now":"Maintains strong relationships with agents and team leads by delivering quality feedback constructively and promoting a culture of improvement.","next":"Builds trust across the Care team through consistent, fair, growth-oriented feedback. Becomes the person leaders ask to handle the most sensitive quality conversations."},
+    {"name":"Influence & Persuasion","type":"Seniority-gated","now":"Persuades stakeholders through logical reasoning and data-driven arguments. Drives adoption of quality standards across the team.","next":"Becomes a trusted voice in cross-functional decisions on quality, training and process. Shapes Care priorities without formal authority through evidence and credibility."}
+  ]},
+  "customer_care_team_leader": { "label":"Customer Care Team Leader","level":"M3","track":"Manager","nextId":"customer_care_manager","nextLabel":"Customer Care Manager","nextLevel":"M4","journeyIds":["customer_care_specialist","sr_customer_care_specialist","customer_care_team_leader","customer_care_manager","head_of_care","vp_of_care"],"summary":"Responsible for recruiting, onboarding, training and managing a high-performing team of customer care agents. Ensures team members develop the necessary product and industry knowledge to deliver excellent support. Focuses on enhancing team productivity, maintaining quality standards and improving CSAT and NPS metrics through continuous coaching and performance evaluations.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Monitors team operational efficiency. Ensures support requests are handled within SLA. Identifies process gaps and implements improvements.","next":"Defines and optimises Care team workflows. Identifies systemic bottlenecks and implements scalable improvements. Sets team productivity and quality benchmarks."},
+    {"name":"Business Acumen","type":"Universal","now":"Applies Care metrics (CSAT, NPS, FRT) in day-to-day team decisions. Understands how team performance impacts customer satisfaction.","next":"Integrates Care metrics into team planning and reporting. Understands the broader business implications of support quality on retention and company growth."},
+    {"name":"Customer Centricity","type":"Universal","now":"Ensures the team maintains a customer-first approach in all interactions. Models empathy and solution-oriented communication in coaching sessions.","next":"Builds a customer-first culture within the Care team. Ensures customer insights systematically feed back into support strategy and process design."},
+    {"name":"Product Knowledge","type":"Role-specific","now":"Applies in-depth product knowledge to support the team in complex customer situations. Ensures team members have the product expertise needed to resolve issues effectively.","next":"Aligns product expertise with team strategy. Ensures the team's product knowledge stays current and contributes structured feedback to Product on gaps that drive support volume."},
+    {"name":"Quality Focus","type":"Role-specific","now":"Ensures deliverables consistently meet or exceed quality standards. Reviews team outputs and provides structured feedback.","next":"Designs and implements quality assurance frameworks. Monitors and evaluates quality metrics to ensure compliance and drive continuous improvement."},
+    {"name":"Investigation & Troubleshooting","type":"Role-specific","now":"Oversees complex or systemic issues, ensuring proper diagnosis and timely escalation. Guides team members in troubleshooting and escalation protocols.","next":"Defines escalation frameworks and ensures the team has the skills to handle complex cases independently. Acts as ultimate escalation point for the most critical customer issues."},
+    {"name":"CRM Architecture","type":"Role-specific","now":"Ensures consistent and high-quality CRM usage across the team. Analyses CRM data to identify patterns, trends and opportunities to improve support.","next":"Uses CRM trends and performance data to shape support strategies. Defines and implements CRM policies, workflows and standards across the team."},
+    {"name":"Customer Empathy & Communication","type":"Role-specific","now":"Coaches agents on empathy, tone and human connection in customer interactions. Reviews and provides feedback on interaction quality with emphasis on personalisation.","next":"Shapes the support strategy to balance automation with meaningful human interactions. Leads initiatives that promote empathy, personalisation and connection across all channels."},
+    {"name":"Analytical Thinking","type":"Seniority-gated","now":"Analyses data effectively to inform team decisions and solve support problems.","next":"Applies advanced analysis to drive insights and actionable strategies. Builds scalable reporting that is clean, reliable and decision-useful for leadership."},
+    {"name":"Influence & Persuasion","type":"Seniority-gated","now":"Persuades stakeholders through logical reasoning and data-driven arguments. Gains team buy-in on process changes and new approaches.","next":"Influences cross-functional teams and drives consensus for Care initiatives. Represents the team's perspective in leadership discussions with confidence and evidence."}
+  ]},
+  "customer_care_manager": { "label":"Customer Care Manager","level":"M4","track":"Manager","nextId":"head_of_care","nextLabel":"Head of Care","nextLevel":"M5","journeyIds":["customer_care_team_leader","customer_care_manager","head_of_care","vp_of_care"],"summary":"Leads a team of agents and team leaders, ensuring customer satisfaction remains at a world-class level. Focuses on reducing churn, maintaining low first reply times and achieving high phone answer rates. Coaches and develops the team, establishes a customer-first culture and monitors performance to implement strategies that improve satisfaction and operational efficiency.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Defines and optimises Care team workflows. Identifies systemic bottlenecks and implements scalable improvements. Sets team productivity and quality benchmarks.","next":"Sets operational standards for the entire Care function. Leads complex process redesigns and ensures delivery against company-level service KPIs."},
+    {"name":"Business Acumen","type":"Universal","now":"Integrates Care metrics into team planning and reporting. Understands the broader business implications of support quality on retention and company growth.","next":"Anticipates the impact of Care performance on company strategy. Integrates support metrics into strategic planning and shapes Care strategy with business insights."},
+    {"name":"Customer Centricity","type":"Universal","now":"Builds a customer-first culture within the Care team. Ensures customer insights systematically feed back into support strategy and process design.","next":"Champions a customer-first culture across the entire Care function. Ensures the customer voice shapes product, process and business decisions at the highest level."},
+    {"name":"Quality Focus","type":"Role-specific","now":"Designs and implements quality assurance frameworks. Monitors and evaluates quality metrics to ensure compliance and drive continuous improvement.","next":"Sets the quality philosophy for the Care function. Ensures every customer interaction meets the highest standards and builds systemic quality controls at scale."},
+    {"name":"Analytical Thinking","type":"Role-specific","now":"Applies advanced analysis to drive insights and actionable strategies. Builds scalable reporting that is clean, reliable and decision-useful for leadership.","next":"Defines the analytics strategy for the Care function. Uses data to drive strategic decisions and communicate insights to the executive team."},
+    {"name":"CRM Architecture","type":"Role-specific","now":"Uses CRM trends and performance data to shape support strategies. Defines and implements CRM policies, workflows and standards across the team.","next":"Defines the enterprise-wide CRM vision for Care. Ensures CRM becomes a strategic asset for decision-making, forecasting and customer retention."},
+    {"name":"Customer Empathy & Communication","type":"Role-specific","now":"Shapes the support strategy to balance automation with meaningful human interactions. Leads initiatives that promote empathy, personalisation and connection.","next":"Defines the company's approach to human-centred customer service. Ensures the balance between AI automation and human connection is always intentional and customer-led."},
+    {"name":"Influence & Persuasion","type":"Seniority-gated","now":"Influences cross-functional teams and drives consensus for Care initiatives.","next":"Shapes decisions across the organisation through trust, vision and data. Represents Care at the executive level and ensures the customer voice is heard in all strategic discussions."},
+    {"name":"Decisiveness","type":"Seniority-gated","now":"Makes confident decisions under uncertainty, balancing risks and opportunities.","next":"Makes bold, strategic decisions aligned with business priorities. Sets the decision-making standard for the Care function and gives the team clarity when the path is unclear."}
+  ]},
+  "head_of_care": { "label":"Head of Care","level":"M5","track":"Manager","nextId":"vp_of_care","nextLabel":"VP of Care","nextLevel":"VP","journeyIds":["customer_care_team_leader","customer_care_manager","head_of_care","vp_of_care"],"summary":"Defines and executes the overall strategy for the Customer Care team, ensuring a seamless, high-quality support experience that drives customer satisfaction and retention. Oversees team performance, process optimisation and cross-functional collaboration. Mentors senior team members, implements scalable support strategies and leverages data-driven insights to improve service quality.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Sets operational standards for the entire Care function. Leads complex process redesigns and ensures delivery against company-level service KPIs.","next":"Establishes the operational excellence philosophy for Care. Drives efficiency and scalability frameworks that support company growth and investor readiness."},
+    {"name":"Business Acumen","type":"Universal","now":"Anticipates the impact of Care performance on company strategy. Integrates support metrics into strategic planning.","next":"Defines and drives the Care function's contribution to company-wide strategy. Influences board-level decisions with deep understanding of service economics and customer lifetime value."},
+    {"name":"Customer Centricity","type":"Universal","now":"Champions a customer-first culture across the entire Care function. Ensures the customer voice shapes product, process and business decisions.","next":"Defines the company's customer experience philosophy. Ensures every product, process and business decision is evaluated through the lens of the customer."},
+    {"name":"Quality Focus","type":"Role-specific","now":"Sets the quality philosophy for the Care function. Ensures every customer interaction meets the highest standards and builds systemic quality controls at scale.","next":"Establishes organisational quality standards and policies. Aligns quality assurance processes with strategic objectives at board level."},
+    {"name":"Analytical Thinking","type":"Role-specific","now":"Defines the analytics strategy for the Care function. Uses data to drive strategic decisions and communicate insights to the executive team.","next":"Promotes data-driven decision-making across the organisation. Ensures Care insights influence product, commercial and operational strategy at company level."},
+    {"name":"Customer Empathy & Communication","type":"Role-specific","now":"Defines the company's approach to human-centred customer service. Ensures the balance between AI automation and human connection is always intentional.","next":"Defines and champions a company-wide strategy that balances AI-driven automation with high-impact human touchpoints across the customer journey."},
+    {"name":"Strategic Thinking","type":"Seniority-gated","now":"Shapes strategic initiatives for the Care function, ensuring alignment with business goals.","next":"Drives company strategy from the customer experience perspective. Ensures every major strategic initiative is grounded in customer insight and service excellence."},
+    {"name":"Influence & Persuasion","type":"Seniority-gated","now":"Shapes decisions across the organisation through trust, vision and data. Represents Care at the executive level.","next":"Defines the Care narrative at board and investor level. Ensures customer experience is a strategic priority in all company decisions and communications."},
+    {"name":"Decisiveness","type":"Seniority-gated","now":"Makes bold, strategic decisions aligned with business priorities. Sets the decision-making standard for the Care function.","next":"Drives bold, transformative decisions aligned with company vision. Shapes culture, secures resources and ensures Care is always ahead of customer expectations."}
+  ]},
+  "vp_of_care": { "label":"VP of Care","level":"VP","track":"Manager","nextId":"","nextLabel":"—","nextLevel":"—","journeyIds":["head_of_care","vp_of_care"],"summary":"Owns the entire customer support vision and strategy. Ensures the organisation delivers a scalable, efficient and human-centred service experience across all channels. Balances automation and AI with meaningful human interactions, drives operational excellence and leverages customer insights to influence company-wide decisions. Develops leaders, shapes culture and secures resources to continuously elevate customer satisfaction and loyalty.","competencies":[
+    {"name":"Operational Excellence","type":"Universal","now":"Establishes the operational excellence philosophy for Care. Drives efficiency and scalability frameworks that support company growth.","next":"—"},
+    {"name":"Business Acumen","type":"Universal","now":"Defines and drives the Care function's contribution to company-wide strategy. Influences board-level decisions with deep understanding of service economics and customer LTV.","next":"—"},
+    {"name":"Customer Centricity","type":"Universal","now":"Defines the company's customer experience philosophy. Ensures every product, process and business decision is evaluated through the lens of the customer.","next":"—"},
+    {"name":"Quality Focus","type":"Role-specific","now":"Establishes organisational quality standards and policies. Aligns quality assurance processes with strategic objectives at board level.","next":"—"},
+    {"name":"Analytical Thinking","type":"Role-specific","now":"Promotes data-driven decision-making across the organisation. Ensures Care insights influence product, commercial and operational strategy at company level.","next":"—"},
+    {"name":"Innovation Mindset","type":"Role-specific","now":"Establishes innovation frameworks to promote organisational creativity. Embeds a culture of innovation across teams and processes.","next":"—"},
+    {"name":"Customer Empathy & Communication","type":"Role-specific","now":"Defines and champions a company-wide strategy that balances AI-driven automation with high-impact human touchpoints across the customer journey.","next":"—"},
+    {"name":"Strategic Thinking","type":"Seniority-gated","now":"Drives company strategy from the customer experience perspective. Ensures every major strategic initiative is grounded in customer insight.","next":"—"},
+    {"name":"Influence & Persuasion","type":"Seniority-gated","now":"Shapes decisions across the organisation through trust, vision and emotional intelligence. Owns the Care narrative at board and investor level.","next":"—"},
+    {"name":"Decisiveness","type":"Seniority-gated","now":"Drives bold, transformative decisions aligned with company vision. Shapes culture, secures resources and ensures Care is always ahead of customer expectations.","next":"—"}
+  ]}
+};
+
+const icTracks=[{"id":"customer_care","label":"Customer Care"},{"id":"automation_ai","label":"Automation & AI"},{"id":"workforce_tooling","label":"Workforce"},{"id":"quality_assurance","label":"Quality Assurance"}];
+const icLevels=["IC3","IC2"];
+const icGrid={"sr_customer_care_specialist":{"level":"IC3","track":"customer_care"},"sr_automation_and_ai_specialist":{"level":"IC3","track":"automation_ai"},"sr_workforce_and_tooling_specialist":{"level":"IC3","track":"workforce_tooling"},"sr_quality_assurance_specialist":{"level":"IC3","track":"quality_assurance"},"customer_care_specialist":{"level":"IC2","track":"customer_care"},"automation_and_ai_specialist":{"level":"IC2","track":"automation_ai"},"workforce_and_tooling_specialist":{"level":"IC2","track":"workforce_tooling"},"quality_assurance_specialist":{"level":"IC2","track":"quality_assurance"}};
+const mgLevels=["VP","M5","M4","M3"];
+const mgLadder={"vp_of_care":{"level":"VP"},"head_of_care":{"level":"M5"},"customer_care_manager":{"level":"M4"},"workforce_and_tooling_manager":{"level":"M4"},"customer_care_team_leader":{"level":"M3"}};
+
+// Core competencies bullet sets - shared across levels
+const _coreIC2=[{l:"Ownership, Initiative & Commitment",b:["Takes responsibility for tasks under supervision, ensuring success.","Delivers work that is aligned with high standards and deadlines.","Shows initiative in improving processes and owning outcomes — always asking 'how can I have more impact?'"]},{l:"Speed of execution, Adaptability & Problem Solving",b:["Completes tasks promptly with guidance.","Adapts to immediate changes in priorities.","Identifies and understands problems within their scope, breaks down simple problems into manageable tasks, and implements solutions under supervision."]},{l:"Ambition, Continuous Learning & Impact Driven",b:["Delivers work aligned with team objectives, focusing on measurable results.","Seeks personal performance improvement and asks for resources to grow — from mentors, colleagues and manager.","Shows commitment to continuous learning and growth; seeks feedback to improve."]},{l:"Team Work, Collaboration, Interpersonal Intelligence & Respect",b:["Supports team success with constructive contributions.","Respects others' input and communicates respectfully and openly.","Maintains a positive attitude to foster a healthy culture and builds trust within the team."]}];
+const _coreIC3plus=[{l:"Ownership, Initiative & Commitment",b:["Takes responsibility for tasks under supervision, ensuring success.","Delivers work that is aligned with high standards and deadlines.","Shows initiative in improving processes and owning outcomes — always asking 'how can I have more impact?'","Delivers high-standard work on time, showing initiative in improving processes.","Ensures alignment with growth and success standards.","Stays on top of responsibilities and demonstrates accountability for impactful results without supervision."]},{l:"Speed of execution, Adaptability & Problem Solving",b:["Completes tasks promptly with guidance.","Adapts to immediate changes in priorities.","Identifies and understands problems within their scope, breaks down simple problems into manageable tasks, and implements solutions under supervision.","Delivers quick quality work under changing conditions with limited guidance or supervision.","Manages multiple priorities efficiently.","Adapts quickly to market or organisational changes, demonstrating resilience in a fast-paced environment.","Encourages innovative solutions to meet evolving business needs and balances short-term fixes with long-term considerations."]},{l:"Ambition, Continuous Learning & Impact Driven",b:["Delivers work aligned with team objectives, focusing on measurable results.","Seeks personal performance improvement and asks for resources to grow — from mentors, colleagues and manager.","Shows commitment to continuous learning and growth; seeks feedback to improve.","Identifies and delivers impactful work, ensuring their work creates value for the team and impacts project success.","Exceeds goals by proactively identifying opportunities.","Seeks growth opportunities aligned with company goals."]},{l:"Team Work, Collaboration, Interpersonal Intelligence & Respect",b:["Supports team success with constructive contributions.","Respects others' input and communicates respectfully and openly.","Maintains a positive attitude to foster a healthy culture and builds trust within the team.","Builds strong relationships within the team with stakeholders and collaborators, encouraging collaboration and inclusivity.","Resolves conflicts constructively, fostering stronger team cohesion and trust.","Supports team members in achieving shared goals."]}];
+const _coreM5=[{l:"Ownership, Initiative & Commitment",b:["Takes responsibility for tasks under supervision, ensuring success.","Delivers work that is aligned with high standards and deadlines.","Shows initiative in improving processes and owning outcomes — always asking 'how can I have more impact?'","Delivers high-standard work on time, showing initiative in improving processes.","Ensures alignment with growth and success standards.","Stays on top of responsibilities and demonstrates accountability for impactful results without supervision.","Leads initiatives aligning with company goals and inspires others to take ownership.","Consistently exceeds expectations through proactive effort.","Inspires others to take ownership and responsibility for success."]},{l:"Speed of execution, Adaptability & Problem Solving",b:["Completes tasks promptly with guidance.","Adapts to immediate changes in priorities.","Identifies and understands problems within their scope, breaks down simple problems into manageable tasks, and implements solutions under supervision.","Delivers quick quality work under changing conditions with limited guidance or supervision.","Manages multiple priorities efficiently.","Adapts quickly to market or organisational changes, demonstrating resilience in a fast-paced environment.","Encourages innovative solutions to meet evolving business needs and balances short-term fixes with long-term considerations.","Anticipates obstacles and adjusts strategies.","Consistently executes critical projects on tight timelines.","Improves team adaptability, resilience and scalability in dynamic environments.","Diagnoses and resolves complex problems, ensuring alignment with organisational goals."]},{l:"Ambition, Continuous Learning & Impact Driven",b:["Delivers work aligned with team objectives, focusing on measurable results.","Seeks personal performance improvement and asks for resources to grow — from mentors, colleagues and manager.","Shows commitment to continuous learning and growth; seeks feedback to improve.","Identifies and delivers impactful work, ensuring their work creates value for the team and impacts project success.","Exceeds goals by proactively identifying opportunities.","Seeks growth opportunities aligned with company goals.","Shapes high-impact initiatives and aligns efforts with priorities.","Aligns team efforts with strategic priorities, ensuring teams understand the company strategy.","Encourages the team to set ambitious goals and exceed them."]},{l:"Team Work, Collaboration, Interpersonal Intelligence & Respect",b:["Supports team success with constructive contributions.","Respects others' input and communicates respectfully and openly.","Maintains a positive attitude to foster a healthy culture and builds trust within the team.","Builds strong relationships within the team with stakeholders and collaborators, encouraging collaboration and inclusivity.","Resolves conflicts constructively, fostering stronger team cohesion and trust.","Supports team members in achieving shared goals.","Drives alignment across teams for shared success.","Builds cross-functional relationships to drive alignment and shared goals.","Facilitates open dialogue to resolve interpersonal challenges.","Demonstrates transparency and honesty to build trust and alignment."]}];
+const _coreVP=[{l:"Ownership, Initiative & Commitment",b:["Takes responsibility for tasks under supervision, ensuring success.","Delivers work that is aligned with high standards and deadlines.","Shows initiative in improving processes and owning outcomes — always asking 'how can I have more impact?'","Delivers high-standard work on time, showing initiative in improving processes.","Ensures alignment with growth and success standards.","Stays on top of responsibilities and demonstrates accountability for impactful results without supervision.","Leads initiatives aligning with company goals and inspires others to take ownership.","Consistently exceeds expectations through proactive effort.","Inspires others to take ownership and responsibility for success.","Models full commitment and ownership across teams.","Defines and drives strategies aligned with company vision.","Ensures impactful decision-making.","Fosters a culture of ownership and accountability across the organisation."]},{l:"Speed of execution, Adaptability & Problem Solving",b:["Completes tasks promptly with guidance.","Adapts to immediate changes in priorities.","Identifies and understands problems within their scope, breaks down simple problems into manageable tasks, and implements solutions under supervision.","Delivers quick quality work under changing conditions with limited guidance or supervision.","Manages multiple priorities efficiently.","Adapts quickly to market or organisational changes, demonstrating resilience in a fast-paced environment.","Encourages innovative solutions to meet evolving business needs and balances short-term fixes with long-term considerations.","Anticipates obstacles and adjusts strategies.","Consistently executes critical projects on tight timelines.","Improves team adaptability, resilience and scalability in dynamic environments.","Diagnoses and resolves complex problems, ensuring alignment with organisational goals.","Promotes agility across the organisation.","Removes blockers to enable speed and adaptability; aligns resources with strategic priorities.","Ensures the organisation remains competitive and responsive.","Establishes frameworks for proactive problem-solving across teams."]},{l:"Ambition, Continuous Learning & Impact Driven",b:["Delivers work aligned with team objectives, focusing on measurable results.","Seeks personal performance improvement and asks for resources to grow — from mentors, colleagues and manager.","Shows commitment to continuous learning and growth; seeks feedback to improve.","Identifies and delivers impactful work, ensuring their work creates value for the team and impacts project success.","Exceeds goals by proactively identifying opportunities.","Seeks growth opportunities aligned with company goals.","Shapes high-impact initiatives and aligns efforts with priorities.","Aligns team efforts with strategic priorities, ensuring teams understand the company strategy.","Encourages the team to set ambitious goals and exceed them.","Defines and measures impact metrics.","Fosters a culture of continuous learning and ambition; institutionalises continuous learning.","Aligns organisational efforts for long-term growth."]},{l:"Team Work, Collaboration, Interpersonal Intelligence & Respect",b:["Supports team success with constructive contributions.","Respects others' input and communicates respectfully and openly.","Maintains a positive attitude to foster a healthy culture and builds trust within the team.","Builds strong relationships within the team with stakeholders and collaborators, encouraging collaboration and inclusivity.","Resolves conflicts constructively, fostering stronger team cohesion and trust.","Supports team members in achieving shared goals.","Drives alignment across teams for shared success.","Builds cross-functional relationships to drive alignment and shared goals.","Facilitates open dialogue to resolve interpersonal challenges.","Demonstrates transparency and honesty to build trust and alignment.","Fosters and models a culture of collaboration and mutual respect.","Ensures cohesive operations.","Models transparency and honesty in team interactions.","Cultivates emotional intelligence across teams to navigate complex interpersonal challenges."]}];
+const _persona=[{l:"Capability",b:["Sets a clear vision and goals.","Communicates strategic priorities.","Delegates effectively.","Removes obstacles.","Holds people accountable."]},{l:"Compassion",b:["Identifies individual strengths.","Adapts approach to connect with others.","Encourages two-way communication.","Role-models vulnerability & empathy.","Gives and solicits feedback."]},{l:"Community",b:["Ensures alignment within the team.","Communicates openly and inclusively.","Ensures all people are heard.","Creates space for building connection.","Pursues collective growth."]}];
+
+function _toCore(arr) { return arr.map(c => ({label:c.l, bullets:c.b})); }
+
+const levelDefs = {
+  "IC2":{title:"IC2 — Specialist",track:"IC",mantra:"Given why, what: figure out HOW then DO.",dimensions:[{label:"Scope of Influence",text:"Team — Work within their own team and mainly have a direct impact on themselves and direct peers."},{label:"Complexity & Problem Solving",text:"Use existing tools and processes to solve tasks/issues assigned to them."},{label:"Expertise",text:"Has working knowledge and experience in their own discipline."}],core:_toCore(_coreIC2),manager:null},
+  "IC3":{title:"IC3 — Senior Specialist",track:"IC",mantra:"Given why: figure out WHAT, HOW then DO.",dimensions:[{label:"Scope of Influence",text:"Department — Work within their own function, occasionally interacts with other departments and has impact on their own function. Often in a mentoring (not managing) role for more junior people."},{label:"Complexity & Problem Solving",text:"Contributes to large projects and is a force of proposition on their own scope, working towards global improvements and achievements."},{label:"Expertise",text:"Has in-depth knowledge of own discipline; acts as a resource for colleagues with less experience. May represent the level at which a career stabilises for many years."}],core:_toCore(_coreIC3plus),manager:null},
+  "IC4":{title:"IC4 — Senior IC / Sub-discipline expert",track:"IC",mantra:"Given white space: figure out WHY, WHAT, HOW, then DO.",dimensions:[{label:"Scope of Influence",text:"Company — Works with peers from different functions and has impact across departments."},{label:"Complexity & Problem Solving",text:"Owns and solves complex tasks that are part of a large project, or leads small projects on their own."},{label:"Expertise",text:"Has in-depth knowledge in own discipline and advanced knowledge of related disciplines."}],core:_toCore(_coreIC3plus),manager:null},
+  "M3":{title:"M3 — Team Leader",track:"Manager",mantra:"Given why: figure out WHAT, HOW then DO.",dimensions:[{label:"Manager Scope",text:"Manages a small team of individual contributors, often junior. Has direct impact on team productivity and quality. Reports into the Manager (M4)."},{label:"Responsibility & Accountability",text:"Cascades strategy from their Manager. Coaches and develops direct reports. Owns daily team operations and balances people management with hands-on operational work."}],core:_toCore(_coreIC3plus),manager:_toCore(_persona)},
+  "M4":{title:"M4 — Manager",track:"Manager",mantra:"Given white space: figure out WHY, WHAT, HOW, then DO.",dimensions:[{label:"Manager Scope",text:"Manages individual contributors. Owns performance of a single team with mixed roles. May still own some operational responsibilities on a specific scope, but spends most of their time managing and coaching the team."},{label:"Responsibility & Accountability",text:"Cascades strategy and operational directions from their manager to the team. Leads people development and hiring plans. Role-models company culture, values and principles."}],core:_toCore(_coreIC3plus),manager:_toCore(_persona)},
+  "M5":{title:"M5 — Head of",track:"Manager",mantra:"With increasing scope (usually a complex project/product or part of a department), given white space: figure out WHY, WHAT, HOW, then DO.",dimensions:[{label:"Manager Scope",text:"Owns performance of, and is accountable for, the results of a team — or more often, multiple teams representing a wider activity or business unit. Not a single decision-maker; often collaborates with peers."},{label:"Responsibility & Accountability",text:"Sets the team roadmap driven by company strategy. Proposes budget and workforce planning. Role-models company culture and mentors managers in the manager community."}],core:_toCore(_coreM5),manager:_toCore(_persona)},
+  "VP":{title:"VP — Vice President",track:"Manager",mantra:"Make the company successful — both in terms of your department and company operations as a whole.",dimensions:[{label:"Manager Scope",text:"Manages a whole department with several levels of management below them. Final decision-maker in their department; contributes to company-wide decisions alongside other leaders."},{label:"Responsibility & Accountability",text:"Responsible for the good execution of their teams and accountable for results. Contributes to people development without being the main decision-maker at every level."}],core:_toCore(_coreVP),manager:_toCore(_persona)}
+};
+
+// ── BUILD PATHS ──
+function buildPaths() {
+  const c=document.getElementById('pathsContainer');
+  let html='';
+  // IC
+  html+='<div class="path-section path-section-ic"><div class="path-head"><div class="path-head-text"><div class="path-head-title">Individual Contributor</div><div class="path-head-sub">Deepen your craft. Levels go from IC2 (Specialist) to IC3 (Senior Specialist) — the top of the IC track for your discipline.</div></div></div>';
+  html+='<div class="ic-grid-wrap"><div class="ic-grid"><div></div>';
+  icTracks.forEach(t => { html += `<div class="track-header">${t.label}</div>`; });
+  icLevels.forEach(lvl => {
+    html += `<div class="level-label ic-label" data-level="${lvl}" title="Click to see ${lvl} level definition">${lvl}</div>`;
+    icTracks.forEach(track => {
+      const role = Object.keys(icGrid).find(rid => icGrid[rid].level===lvl && icGrid[rid].track===track.id);
+      html += role ? `<div class="org-cell" data-id="${role}">${roles[role].label}</div>` : '<div class="org-empty"></div>';
+    });
+  });
+  html+='</div></div></div>';
+  // MG
+  html+='<div class="path-section path-section-mg"><div class="path-head"><div class="path-head-text"><div class="path-head-title">Managerial</div><div class="path-head-sub">Lead people. From M3 (Team Leader) up to VP.</div></div></div>';
+  html+='<div class="mg-ladder">';
+  mgLevels.forEach(lvl => {
+    html += `<div class="level-label mg-label" data-level="${lvl}" title="Click to see ${lvl} level definition">${lvl}</div>`;
+    const rolesAtLevel = Object.keys(mgLadder).filter(rid => mgLadder[rid].level===lvl);
+    if (rolesAtLevel.length === 0) {
+      html += '<div class="org-empty"></div>';
+    } else if (rolesAtLevel.length === 1) {
+      const rid = rolesAtLevel[0];
+      html += `<div class="org-cell org-cell-mg" data-id="${rid}">${roles[rid].label}</div>`;
+    } else {
+      html += `<div class="org-cell-row">` + rolesAtLevel.map(rid => `<div class="org-cell org-cell-mg" data-id="${rid}">${roles[rid].label}</div>`).join('') + `</div>`;
+    }
+  });
+  html+='</div></div>';
+  c.innerHTML=html;
+  c.querySelectorAll('.org-cell').forEach(cell => cell.addEventListener('click', () => render(cell.dataset.id)));
+  c.querySelectorAll('.level-label').forEach(lbl => lbl.addEventListener('click', () => onLevelLabelClick(lbl.dataset.level)));
+}
+
+// ── PANEL TOGGLE ──
+function setPanelOpen(panelId, open) { document.getElementById(panelId).classList.toggle('is-open', open); }
+
+// Toggle on header click — script is at end of body so DOM is ready
+document.querySelectorAll('.panel-header').forEach(h => {
+  h.addEventListener('click', (e) => {
+    // Don't toggle if user clicks on a button/tab inside the header (none here, but safe)
+    h.closest('.panel').classList.toggle('is-open');
+  });
+});
+
+// ── LEVEL DEFINITION (Section 2 — collapsible) ──
+let _currentLevel = null;
+
+function renderLevelDefinition(lvl) {
+  const def = levelDefs[lvl];
+  if (!def) return;
+  const panel = document.getElementById('ldPanel');
+  panel.classList.toggle('is-mg', def.track==='Manager');
+  document.getElementById('ldTitle').innerHTML = `<span class="panel-title-strong">${def.title}</span> · ${def.track==='Manager'?'Manager track':'IC track'}`;
+  let html = `<div class="ld-mantra">"${def.mantra}"</div>`;
+  html += `<div class="ld-grid${def.dimensions.length===2?' cols-2':''}">`;
+  html += def.dimensions.map(d => `<div class="ld-dim"><div class="ld-dim-label">${d.label}</div><div class="ld-dim-text">${d.text}</div></div>`).join('');
+  html += '</div>';
+  document.getElementById('ldInner').innerHTML = html;
+  document.querySelectorAll('.level-label').forEach(l => l.classList.toggle('active-level', l.dataset.level===lvl));
+}
+
+// ── COMPETENCIES (Section 5 — collapsible with tabs) ──
+let _activeCmpTab = 'core';
+
+function renderCompetencies(lvl) {
+  const def = levelDefs[lvl];
+  if (!def) return;
+  const panel = document.getElementById('cmpPanel');
+  panel.classList.toggle('is-mg', def.track==='Manager');
+  document.getElementById('cmpTitle').innerHTML = `<span class="panel-title-strong">${def.title}</span> · ${def.track==='Manager'?'Manager track':'IC track'}`;
+
+  const tabsEl = document.getElementById('cmpTabs');
+  let tabsHtml = `<button class="cmp-tab" data-tab="core"><span class="cmp-tab-dot dot-core"></span>Core</button>`;
+  if (def.manager) tabsHtml += `<button class="cmp-tab" data-tab="persona"><span class="cmp-tab-dot dot-persona"></span>Manager Persona</button>`;
+  tabsEl.innerHTML = tabsHtml;
+  tabsEl.querySelectorAll('.cmp-tab').forEach(t => t.addEventListener('click', () => switchCmpTab(t.dataset.tab)));
+
+  const contentsEl = document.getElementById('cmpContents');
+  let cHtml = `<div class="cmp-content" data-tab="core"><div class="cmp-grid-2">`;
+  cHtml += def.core.map(c => `<div class="cmp-card"><div class="cmp-card-label">${c.label}</div><ul class="cmp-bullets">${c.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('');
+  cHtml += '</div></div>';
+  if (def.manager) {
+    cHtml += `<div class="cmp-content" data-tab="persona"><div class="cmp-grid-3">`;
+    cHtml += def.manager.map(c => `<div class="cmp-card persona"><div class="cmp-card-label">${c.label}</div><ul class="cmp-bullets">${c.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('');
+    cHtml += '</div></div>';
+  }
+  contentsEl.innerHTML = cHtml;
+
+  if (_activeCmpTab==='persona' && !def.manager) _activeCmpTab='core';
+  switchCmpTab(_activeCmpTab);
+}
+
+function switchCmpTab(tab) {
+  _activeCmpTab = tab;
+  document.querySelectorAll('#cmpTabs .cmp-tab').forEach(t => t.classList.toggle('active', t.dataset.tab===tab));
+  document.querySelectorAll('#cmpContents .cmp-content').forEach(c => c.classList.toggle('active', c.dataset.tab===tab));
+}
+
+// ── HANDLE LEVEL LABEL CLICK ──
+// Clicking a level label = explore that level. Deselect any role to avoid confusing dual highlight.
+function onLevelLabelClick(lvl) {
+  _currentLevel = lvl;
+  document.querySelectorAll('.org-cell').forEach(c => c.classList.remove('active'));
+  renderLevelDefinition(lvl);
+  renderCompetencies(lvl);
+  setPanelOpen('ldPanel', true);
+  setPanelOpen('cmpPanel', true);
+  setTimeout(() => { document.getElementById('ldPanel').scrollIntoView({behavior:'smooth', block:'start'}); }, 100);
+}
+
+// ── ROLE COMPETENCIES (Section 6 — always visible) ──
+function badge(type) {
+  if (type==="Universal") return '<span class="badge b-u">universal</span>';
+  if (type==="Role-specific") return '<span class="badge b-r">role-specific</span>';
+  return '<span class="badge b-s">seniority-gated</span>';
+}
+
+function getIC2Peers(roleId) { return Object.entries(roles).filter(([id,r]) => r.track==='IC' && r.level==='IC2' && id!==roleId).map(([id,r]) => ({id,label:r.label})); }
+function getSameLevelPeers(roleId) { const role=roles[roleId]; if (role.track!=='IC') return []; return Object.entries(roles).filter(([id,r]) => r.track==='IC' && r.level===role.level && id!==roleId).map(([id,r]) => ({id,label:r.label})); }
+
+function renderLaterals(roleId) {
+  const lateralsEl=document.getElementById('lateralsRow');
+  const role=roles[roleId];
+  if (role.track==='Manager') { lateralsEl.innerHTML='<span class="laterals-empty">This role is unique at this level on the Managerial path.</span>'; lateralsEl.style.display='flex'; return; }
+  if (role.level==='IC2') {
+    const peers=getSameLevelPeers(roleId);
+    lateralsEl.innerHTML=`<span class="laterals-label">Lateral moves at IC2:</span>` + peers.map(l => `<button class="lateral-pill" data-id="${l.id}">${l.label}</button>`).join('');
+  } else {
+    const ic2Peers=getIC2Peers(roleId);
+    let html=`<span class="laterals-note-label">⚠ Switching function at ${role.level}</span><span class="laterals-note">usually means restarting at IC2 in the new specialty — it's not a same-level switch. Entry roles in other functions:</span>`;
+    html += ic2Peers.map(l => `<button class="lateral-pill" data-id="${l.id}">${l.label}</button>`).join('');
+    lateralsEl.innerHTML=html;
+  }
+  lateralsEl.querySelectorAll('.lateral-pill').forEach(p => p.addEventListener('click', () => render(p.dataset.id)));
+  lateralsEl.style.display='flex';
+}
+
+function render(roleId) {
+  const role=roles[roleId];
+  // Highlight the role + the matching level (replaces previous level highlight)
+  document.querySelectorAll('.org-cell').forEach(b => b.classList.toggle('active', b.dataset.id===roleId));
+  document.querySelectorAll('.level-label').forEach(l => l.classList.toggle('active-level', l.dataset.level===role.level));
+
+  // Journey
+  const jEl=document.getElementById('journey');
+  jEl.innerHTML='';
+  const ids=role.journeyIds, ci=ids.indexOf(roleId);
+  ids.forEach((id,i) => {
+    const r=roles[id];
+    const cls = i<ci?'j-past' : i===ci?'j-current' : i===ci+1?'j-next' : 'j-future';
+    const lc = i===ci?'current' : i===ci+1?'next' : '';
+    const trackCls = r.track==='Manager' ? ' j-mg' : '';
+    const labelTrackCls = r.track==='Manager' ? ' j-mg-label' : '';
+    jEl.innerHTML += `<div class="jstep" data-id="${id}"><div class="jcircle ${cls}${trackCls}">${r.level}</div><div class="jlabel ${lc}${labelTrackCls}">${r.label}</div></div>`;
+    if (i<ids.length-1) {
+      const isOpt = roles[id].track==='IC' && roles[ids[i+1]].track==='Manager';
+      const arrowCls = (i===ci?'active':'') + (isOpt?' j-optional':'');
+      jEl.innerHTML += isOpt ? `<div class="jarrow-wrap"><div class="joptional-label">optional</div><div class="jarrow ${arrowCls}"></div></div>` : `<div class="jarrow ${arrowCls}"></div>`;
+    }
+  });
+  jEl.querySelectorAll('.jstep').forEach(step => step.addEventListener('click', () => render(step.dataset.id)));
+
+  renderLaterals(roleId);
+
+  // (role summary removed — role identity is communicated via the role grid highlight, the NOW column header in progression, and the mini career path in "Your next role")
+  const isMg = role.track==='Manager';
+
+  // Update level def + competencies content (but don't auto-toggle open state)
+  _currentLevel = role.level;
+  renderLevelDefinition(role.level);
+  renderCompetencies(role.level);
+
+  // Current level progression card
+  renderCurlevCard(role, roleId);
+
+  // Progression path — grouped role competencies
+  renderProgressionGroups(role, roleId);
+
+  // Next role section
+  renderNextRole(role);
+}
+
+// ── LEVEL TRANSITIONS (highlights for "Your next role") ──
+const levelTransitions = {
+  "IC2→IC3": {
+    progression: "Demonstrated impact, deeper expertise and consistent delivery typically unlock progression to",
+    highlights: [
+      "You go from <strong>following processes</strong> to <strong>optimising them</strong>",
+      "Scope expands from <strong>your tasks</strong> to <strong>your function</strong>",
+      "You become a <strong>reference point</strong> for junior peers on your craft",
+      "You <strong>contribute to projects</strong> beyond your immediate scope"
+    ]
+  },
+  "IC3→IC4": {
+    progression: "Company-wide scope, deep specialisation and cross-functional impact typically unlock progression to",
+    highlights: [
+      "You <strong>set the standard</strong> for the function — your judgment is the benchmark",
+      "Scope moves from your function to <strong>company-wide impact</strong>",
+      "You <strong>mentor the broader IC track</strong> and influence strategy",
+      "You represent the function in <strong>leadership discussions</strong>"
+    ]
+  },
+  "IC3→M3": {
+    progression: "Coaching aptitude, scope ownership and team-building skills typically unlock progression to",
+    highlights: [
+      "You shift from <strong>doing the work</strong> to <strong>building people</strong> who do it",
+      "Scope moves from your craft to <strong>a small team's performance</strong>",
+      "You own <strong>coaching, feedback and hiring</strong> for your direct reports",
+      "You balance <strong>hands-on operational work</strong> with people management"
+    ]
+  },
+  "IC4→M5": {
+    progression: "Multi-team scope, organisational leadership and strategic ownership typically unlock progression to",
+    highlights: [
+      "You move from <strong>deep expert</strong> to <strong>function strategist</strong>",
+      "Scope expands to <strong>multiple teams</strong> and a wider business unit",
+      "You define <strong>roadmaps and budgets</strong> at function level",
+      "You mentor <strong>other managers</strong> in the manager community"
+    ]
+  },
+  "IC4→M4": {
+    progression: "People leadership skills, broader scope and the desire to move from craft into team management typically unlock progression to",
+    highlights: [
+      "You shift from <strong>deep operational expert</strong> to <strong>team manager</strong>",
+      "Scope moves from <strong>tooling and operations</strong> to <strong>team performance and outcomes</strong>",
+      "You own <strong>coaching, hiring and team strategy</strong> end-to-end",
+      "You translate operational expertise into <strong>people leadership and culture</strong>"
+    ]
+  },
+  "M3→M4": {
+    progression: "Team performance, hiring success and broader scope typically unlock progression to",
+    highlights: [
+      "You shift from <strong>coaching individuals</strong> to <strong>building team culture</strong>",
+      "Scope moves from <strong>one small team</strong> to <strong>a full multi-role team</strong>",
+      "You own <strong>performance, hiring and team strategy</strong> end-to-end",
+      "You <strong>role-model culture, values and principles</strong> for your team"
+    ]
+  },
+  "M4→M5": {
+    progression: "Multi-team leadership, strategic ownership and culture-shaping influence typically unlock progression to",
+    highlights: [
+      "You move from <strong>managing a team</strong> to <strong>leading a function</strong>",
+      "Scope expands from <strong>one team</strong> to <strong>multiple teams</strong>",
+      "You define the <strong>function roadmap, budget and workforce plan</strong>",
+      "You mentor <strong>other managers</strong> and shape the manager community"
+    ]
+  },
+  "M5→VP": {
+    progression: "Function-defining vision, board-level impact and organisation-wide leadership typically unlock progression to",
+    highlights: [
+      "You move from <strong>head of function</strong> to <strong>company executive</strong>",
+      "Scope expands to <strong>the entire department</strong> with multiple management layers",
+      "You become a <strong>final decision-maker</strong> and contribute to company-wide strategy",
+      "You shape <strong>culture, hiring and direction</strong> at the organisation level"
+    ]
+  }
+};
+
+function getTransitionKey(role) {
+  if (!role.nextId) return null;
+  return `${role.level}→${role.nextLevel}`;
+}
+
+function renderCurlevCard(role, roleId) {
+  const isMg = role.track==='Manager';
+  const card = document.getElementById('curlevCard');
+  card.classList.toggle('is-mg', isMg);
+  if (!role.nextId) {
+    // No fixed next role — check whether the journey still has optional steps beyond current position
+    const ids = role.journeyIds || [];
+    const ci = ids.indexOf(roleId);
+    const hasOptional = ci >= 0 && ci < ids.length - 1;
+    if (hasOptional) {
+      // IC3-style "top of discipline but optional manager continuations exist"
+      const optSteps = ids.slice(ci+1).map(id => roles[id]).filter(Boolean);
+      const stepsTxt = optSteps.map(r => `<strong>${r.label}</strong> (${r.level})`).join(' → ');
+      card.innerHTML = `<span class="curlev-pill">Top of IC track</span><div class="curlev-headline">Top of the IC track for your discipline.</div><div class="curlev-text">Many specialists make this their long-term home — growth is about <strong>deepening craft and broadening scope</strong> within the level (see right). Moving onto the manager track is an <strong>optional</strong> path, not the next step. Possible continuations: ${stepsTxt}.</div>`;
+    } else {
+      // Truly terminal — VP at top of company, OR IC role with no manager continuations
+      if (role.track === 'IC') {
+        card.innerHTML = `<span class="curlev-pill">Top of IC track</span><div class="curlev-headline">Top of the IC track for your discipline.</div><div class="curlev-text">Many specialists make this their long-term home — growth is about <strong>deepening craft and broadening scope</strong> within the level (see right). Moving onto the manager track is an <strong>optional</strong> path, not the next step.</div>`;
+      } else {
+        card.innerHTML = `<span class="curlev-pill">Top of track</span><div class="curlev-headline">You've reached the most senior level on this path.</div><div class="curlev-text">From here, growth is about <strong>broadening scope, shaping culture and elevating the entire function</strong> rather than moving to a different level.</div>`;
+      }
+    }
+    return;
+  }
+  const key = getTransitionKey(role);
+  const t = levelTransitions[key];
+  const headline = isMg ? "Leadership & scope-driven" : "Performance & scope-driven";
+  const txt = t ? t.progression : "Demonstrated impact, expanded scope and consistent delivery typically unlock progression to";
+  card.innerHTML = `<span class="curlev-pill">Progression</span><div class="curlev-headline">${headline}</div><div class="curlev-text">${txt} <strong>${role.nextLabel}</strong> (${role.nextLevel}).</div>`;
+}
+
+// ── PROGRESSION PATH — grouped by type ──
+function renderProgressionGroups(role, roleId) {
+  const groups = [
+    {key:"Universal", title:"Universal — the foundations", hint:"expected at every role across Amenitiz", cls:"is-u"},
+    {key:"Role-specific", title:"Role-specific — your craft", hint:"unique to this discipline and track", cls:"is-r"},
+    {key:"Seniority-gated", title:"Seniority-gated — leadership edge", hint:"unlock with broader scope and influence", cls:"is-s"}
+  ];
+  // Decide the NEXT column label based on whether we have a fixed next role, optional paths, or true top of track
+  let nextLabel;
+  if (role.nextId) {
+    nextLabel = `${role.nextLabel} — ${role.nextLevel} · next`;
+  } else {
+    // Check if any competency has a meaningful "next" description (not "—")
+    const hasGrowthData = (role.competencies || []).some(c => c.next && c.next !== '—' && !c.next.startsWith('—'));
+    if (hasGrowthData) {
+      nextLabel = `Growth direction · within this level`;
+    } else {
+      nextLabel = `Top of track · no further level`;
+    }
+  }
+  let html = '';
+  groups.forEach(g => {
+    const items = role.competencies.filter(c => c.type===g.key);
+    if (items.length===0) return;
+    let nowRows='', nextRows='';
+    items.forEach(c => {
+      const isNA = c.now.startsWith('Not yet applicable');
+      const isNextNA = !c.next || c.next==='—';
+      nowRows += `<div class="comp-row"><div class="comp-name">${c.name}</div><div class="${isNA?'comp-na':'comp-desc'}">${c.now}</div></div>`;
+      nextRows += `<div class="comp-row"><div class="comp-name">${c.name}</div><div class="${isNextNA?'comp-na':'comp-desc'}">${isNextNA?'No further progression at this level.':c.next}</div></div>`;
+    });
+    html += `<div class="cmp-group ${g.cls}">
+      <div class="cmp-group-banner">
+        <span class="cmp-group-title">${g.title}</span>
+        <span class="cmp-group-hint">— ${g.hint}</span>
+        <span class="cmp-group-count">${items.length} competenc${items.length===1?'y':'ies'}</span>
+      </div>
+      <div class="cmp-group-body">
+        <div class="cmp-group-col is-now">
+          <div class="cmp-group-col-h">${role.label} — ${role.level} · NOW</div>
+          ${nowRows}
+        </div>
+        <div class="cmp-group-col is-next">
+          <div class="cmp-group-col-h">${nextLabel.toUpperCase()}</div>
+          ${nextRows}
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('progGroups').innerHTML = html;
+}
+
+// ── NEXT ROLE SECTION ──
+function renderNextRole(role) {
+  const block = document.getElementById('nextroleBlock');
+  if (!role.nextId) {
+    block.style.display='none';
+    return;
+  }
+  block.style.display='block';
+  const nextRole = roles[role.nextId];
+  const key = getTransitionKey(role);
+  const t = levelTransitions[key] || { highlights: [
+    "You take on <strong>broader scope</strong> at the next level",
+    "Your <strong>impact grows</strong> beyond your current team",
+    "You become a <strong>reference</strong> for others on your craft",
+    "You contribute to <strong>strategic decisions</strong> in your area"
+  ]};
+
+  // Mini career path: current + next
+  const pathEl = document.getElementById('nextrolePath');
+  const nextIsMg = nextRole.track==='Manager';
+  pathEl.classList.toggle('is-mg', nextIsMg);
+  pathEl.innerHTML = `
+    <div class="blob jb1"></div>
+    <div class="nextrole-path-label">your career path</div>
+    <div class="nextrole-path-flow">
+      <div class="nrp-step"><div class="nrp-circle current">${role.level}</div><div class="nrp-label">${role.label}</div></div>
+      <div class="nrp-arrow"></div>
+      <div class="nrp-step"><div class="nrp-circle next">${nextRole.level}</div><div class="nrp-label next">${nextRole.label}</div></div>
+    </div>`;
+
+  // Detail card
+  const detailEl = document.getElementById('nextroleDetail');
+  const highlightsHtml = t.highlights.map(h => `<div class="highlight-box">${h}</div>`).join('');
+
+  // Focus competencies: pick role-specific + seniority-gated competencies from current role's progression
+  // (the ones that grow most by the next level)
+  const focusComps = role.competencies
+    .filter(c => c.type !== 'Universal' && c.next && c.next!=='—' && !c.next.startsWith('—'))
+    .slice(0, 4)
+    .map(c => c.name);
+
+  const focusHtml = focusComps.length>0 ? `
+    <div class="focus-block">
+      <div class="focus-label">To get there, focus on developing</div>
+      <div class="focus-badges">${focusComps.map(f => `<span class="focus-badge">${f}</span>`).join('')}</div>
+    </div>` : '';
+
+  detailEl.innerHTML = `
+    <div class="nextrole-detail-deco"></div>
+    <div class="nextrole-detail-label"><span class="nextrole-detail-arrow">→</span> Next stop in your career</div>
+    <div class="nextrole-detail-title">${nextRole.label} <span class="nextrole-level-pill">${nextRole.level}</span></div>
+    <div class="nextrole-detail-desc">${nextRole.summary}</div>
+    <div class="highlights">${highlightsHtml}</div>
+    ${focusHtml}`;
+}
+
+buildPaths();
+render('customer_care_specialist');
+// Both Level Definition and Competencies start CLOSED. User opens by clicking level labels or panel headers.
+
+</script>
+</body>
+</html>
